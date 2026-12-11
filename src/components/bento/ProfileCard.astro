@@ -1,0 +1,52 @@
+---
+import type { PortfolioData } from '../../types/portfolio';
+
+interface Props {
+  profile: PortfolioData['profile'];
+  showPhoto?: boolean;
+}
+
+const { profile, showPhoto = false } = Astro.props;
+---
+
+<section aria-labelledby="profile-heading" class="bento-card md:col-span-2 lg:col-span-8 flex flex-col justify-between gap-6">
+  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+    <span class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)]">
+      01 // SYS.IDENTITY
+    </span>
+    <div
+      class="inline-flex items-center gap-2 px-2.5 py-1 rounded text-xs font-mono border"
+      style="background-color: var(--status-ok-soft); color: var(--status-ok); border-color: rgba(16, 185, 129, 0.25);"
+    >
+      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--status-ok);" aria-hidden="true"></span>
+      <span>{profile.availability}</span>
+    </div>
+  </div>
+
+  <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+    {showPhoto && (
+      <img
+        src="/avatar.jpg"
+        alt={`Foto de perfil de ${profile.name}`}
+        class="w-20 h-20 rounded-lg object-cover border border-[var(--border-card)] shrink-0"
+      />
+    )}
+    <div class="space-y-1.5">
+      <h1 id="profile-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+        {profile.name}
+      </h1>
+      <p class="font-mono text-sm sm:text-base font-medium text-[var(--accent)]">
+        &gt; {profile.role}
+      </p>
+    </div>
+  </div>
+
+  <p class="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base max-w-2xl">
+    {profile.bio}
+  </p>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)] pt-3 border-t border-[var(--border-card)]">
+    <span>BASE: <strong class="font-normal text-[var(--text-secondary)]">{profile.location}</strong></span>
+    <span>STACK: <strong class="font-normal text-[var(--text-secondary)]">ASIR + DAW</strong></span>
+  </div>
+</section>

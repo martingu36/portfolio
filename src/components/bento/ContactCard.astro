@@ -1,0 +1,96 @@
+---
+import type { PortfolioData } from '../../types/portfolio';
+
+interface Props {
+  profile: PortfolioData['profile'];
+  ui: PortfolioData['ui'];
+  showPhone?: boolean;
+}
+
+const { profile, ui, showPhone = false } = Astro.props;
+---
+
+<section aria-labelledby="contact-heading" class="bento-card md:col-span-2 lg:col-span-4 flex flex-col justify-between gap-5">
+  <div class="pt-1">
+    <h2 id="contact-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)] mb-4">
+      02 // {ui.sections.contact}
+    </h2>
+
+    <div class="space-y-3">
+      <div class="bento-subcard p-3 flex items-center justify-between gap-2">
+        <a
+          href={`mailto:${profile.email}`}
+          class="text-xs sm:text-sm text-[var(--text-primary)] hover:text-[var(--accent)] truncate font-mono transition-colors"
+        >
+          {profile.email}
+        </a>
+        <button
+          type="button"
+          id="copy-email-btn"
+          data-email={profile.email}
+          data-copy-text={ui.copyEmail}
+          data-copied-text={ui.copied}
+          class="shrink-0 px-2.5 py-1.5 text-xs font-mono rounded border border-[var(--border-card)] bg-[var(--bg-card)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors cursor-pointer"
+        >
+          {ui.copyEmail}
+        </button>
+      </div>
+
+      {showPhone && profile.phone && (
+        <div class="bento-subcard p-3 text-xs sm:text-sm font-mono text-[var(--text-secondary)]">
+          TEL // {profile.phone}
+        </div>
+      )}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-2.5 pt-2">
+    {profile.github && (
+      <a
+        href={profile.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bento-subcard flex items-center justify-between py-2.5 px-3 hover:border-[var(--accent)] text-xs sm:text-sm font-mono text-[var(--text-primary)] transition-colors"
+      >
+        <span>GitHub</span>
+        <span aria-hidden="true" class="text-[var(--accent)]">↗</span>
+      </a>
+    )}
+    {profile.linkedin && (
+      <a
+        href={profile.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bento-subcard flex items-center justify-between py-2.5 px-3 hover:border-[var(--accent)] text-xs sm:text-sm font-mono text-[var(--text-primary)] transition-colors"
+      >
+        <span>LinkedIn</span>
+        <span aria-hidden="true" class="text-[var(--accent)]">↗</span>
+      </a>
+    )}
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      const copyText = copyBtn.getAttribute('data-copy-text') || 'Copiar';
+      const copiedText = copyBtn.getAttribute('data-copied-text') || '¡Copiado!';
+
+      try {
+        await navigator.clipboard.writeText(email);
+        copyBtn.textContent = copiedText;
+        copyBtn.style.borderColor = 'var(--status-ok)';
+        copyBtn.style.color = 'var(--status-ok)';
+        setTimeout(() => {
+          copyBtn.textContent = copyText;
+          copyBtn.style.borderColor = '';
+          copyBtn.style.color = '';
+        }, 2000);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

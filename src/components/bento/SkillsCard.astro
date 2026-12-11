@@ -1,0 +1,36 @@
+---
+import type { SkillCategory } from '../../types/portfolio';
+
+interface Props {
+  title: string;
+  skills: SkillCategory[];
+}
+
+const { title, skills } = Astro.props;
+---
+
+<section aria-labelledby="skills-heading" class="bento-card h-full flex flex-col justify-between">
+  <div class="pt-1">
+    <h2 id="skills-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)] mb-5">
+      05 // {title}
+    </h2>
+
+    <div class="space-y-4">
+      {skills.map((group) => (
+        <div class="bento-subcard p-3.5 space-y-2.5">
+          <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center justify-between">
+            <span>{group.category}</span>
+            <span class="text-[10px] text-[var(--text-muted)]">[{group.items.length}]</span>
+          </h3>
+          <ul class="flex flex-wrap gap-1.5">
+            {group.items.map((skill) => (
+              <li class="px-2.5 py-1 text-xs font-mono rounded bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-card)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

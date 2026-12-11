@@ -1,16 +1,153 @@
 ---
+import '../styles/global.css';
+import { siteConfig } from '../config/site';
+import { esData } from '../data/es';
+
+import ProfileCard from '../components/bento/ProfileCard.astro';
+import ContactCard from '../components/bento/ContactCard.astro';
+import SkillsCard from '../components/bento/SkillsCard.astro';
+import ExperienceCard from '../components/bento/ExperienceCard.astro';
+import EducationCard from '../components/bento/EducationCard.astro';
+import MetaCard from '../components/bento/MetaCard.astro';
+import ProjectsSection from '../components/bento/ProjectsSection.astro';
+import CertificatesSection from '../components/bento/CertificatesSection.astro';
+
+const data = esData;
+const { features } = siteConfig;
+
+const hasProjects = features.showProjects && data.projects.length > 0;
+const hasCertificates = features.showCertificates && data.certificates.length > 0;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={`${data.profile.name} - ${data.profile.role}`} />
+    <title>{data.profile.name} // Portfolio</title>
+
+    <!-- Tipografías de ingeniería: Space Grotesk + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Evita parpadeo blanco/oscuro antes de pintar la página -->
+    <script is:inline>
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.add('light');
+      }
+    </script>
+  </head>
+  <body class="min-h-screen antialiased selection:bg-amber-500/30">
+    <a
+      href="#main-grid"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-[var(--accent)] focus:text-black focus:font-mono focus:font-bold"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <!-- Cabecera técnica -->
+    <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex flex-wrap items-center justify-between gap-4">
+      <div class="font-mono text-xs text-[var(--text-muted)] flex items-center gap-2">
+        <span class="text-[var(--accent)]">●</span>
+        <span>~/sys/<span class="text-[var(--text-primary)] font-medium">martin-arriagada</span></span>
+      </div>
+
+      <div class="flex items-center gap-4 sm:gap-6">
+        <nav aria-label="Navegación principal" class="hidden sm:flex items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
+          <a href="#experience-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.experience}</a>
+          <a href="#education-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.education}</a>
+          <a href="#skills-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.skills}</a>
+          {hasProjects && (
+            <a href="#projects" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.projects}</a>
+          )}
+          {hasCertificates && (
+            <a href="#certificates" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.certificates}</a>
+          )}
+        </nav>
+
+        <!-- Selector Modo Oscuro / Claro -->
+        <button
+          type="button"
+          id="theme-toggle"
+          aria-label="Cambiar tema visual"
+          class="px-2.5 py-1 rounded text-xs font-mono border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+        >
+          <span id="theme-label">LIGHT MODE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tablero Bento Grid Asimétrico -->
+    <main id="main-grid" class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Fila superior: Identidad (8 cols) + Contacto (4 cols) -->
+        <ProfileCard profile={data.profile} showPhoto={features.showPhoto} />
+        <ContactCard profile={data.profile} ui={data.ui} showPhone={features.showPhone} />
+
+        <!-- Bloque central asimétrico: Columna izquierda apilada (6 cols) + Columna derecha alta (6 cols) -->
+        <div class="md:col-span-2 lg:col-span-6 flex flex-col gap-4">
+          <ExperienceCard title={data.ui.sections.experience} experience={data.experience} />
+          <EducationCard title={data.ui.sections.education} education={data.education} />
+        </div>
+
+        <div class="md:col-span-2 lg:col-span-6">
+          <SkillsCard title={data.ui.sections.skills} skills={data.skills} />
+        </div>
+
+        <!-- Secciones dinámicas ocultas hasta activar en site.ts -->
+        {hasProjects && (
+          <ProjectsSection
+            title={data.ui.sections.projects}
+            filterAllLabel={data.ui.filterAll}
+            projects={data.projects}
+          />
+        )}
+
+        {hasCertificates && (
+          <CertificatesSection
+            title={data.ui.sections.certificates}
+            certificates={data.certificates}
+          />
+        )}
+
+        <!-- Fila inferior: Idiomas & Aptitudes -->
+        <MetaCard
+          title={data.ui.sections.languages}
+          languages={data.languages}
+          softSkills={data.softSkills}
+        />
+      </div>
+    </main>
+
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
+      <span>BUILD // {new Date().getFullYear()} {data.profile.name.toUpperCase()}</span>
+      <span>ASTRO + TYPESCRIPT</span>
+    </footer>
+
+    <script>
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeLabel = document.getElementById('theme-label');
+      const root = document.documentElement;
+
+      function updateLabel() {
+        if (!themeLabel) return;
+        const isLight = root.classList.contains('light');
+        themeLabel.textContent = isLight ? 'DARK MODE' : 'LIGHT MODE';
+      }
+
+      updateLabel();
+
+      toggleBtn?.addEventListener('click', () => {
+        const isLight = root.classList.toggle('light');
+        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        updateLabel();
+      });
+    </script>
+  </body>
 </html>

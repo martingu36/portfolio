@@ -1,0 +1,37 @@
+---
+import type { PortfolioData } from '../../types/portfolio';
+
+interface Props {
+  title: string;
+  languages: PortfolioData['languages'];
+  softSkills: PortfolioData['softSkills'];
+}
+
+const { title, languages, softSkills } = Astro.props;
+---
+
+<section aria-labelledby="meta-heading" class="bento-card md:col-span-2 lg:col-span-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+  <div class="space-y-2.5 pt-1">
+    <h2 id="meta-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)]">
+      06 // {title}
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      {languages.map((lang) => (
+        <span
+          class="px-3 py-1 rounded text-xs sm:text-sm font-mono border"
+          style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);"
+        >
+          {lang.name}{lang.level ? ` (${lang.level})` : ''}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-2">
+    {softSkills.map((skill) => (
+      <span class="bento-subcard px-3 py-1.5 text-xs sm:text-sm text-[var(--text-secondary)]">
+        {skill}
+      </span>
+    ))}
+  </div>
+</section>
