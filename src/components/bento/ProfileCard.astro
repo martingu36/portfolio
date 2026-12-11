@@ -3,50 +3,133 @@ import type { PortfolioData } from '../../types/portfolio';
 
 interface Props {
   profile: PortfolioData['profile'];
+  ui: PortfolioData['ui'];
   showPhoto?: boolean;
+  showPhone?: boolean;
 }
 
-const { profile, showPhoto = false } = Astro.props;
+const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
 ---
 
-<section aria-labelledby="profile-heading" class="bento-card md:col-span-2 lg:col-span-8 flex flex-col justify-between gap-6">
-  <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-    <span class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)]">
-      01 // SYS.IDENTITY
-    </span>
-    <div
-      class="inline-flex items-center gap-2 px-2.5 py-1 rounded text-xs font-mono border"
-      style="background-color: var(--status-ok-soft); color: var(--status-ok); border-color: rgba(16, 185, 129, 0.25);"
-    >
-      <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--status-ok);" aria-hidden="true"></span>
-      <span>{profile.availability}</span>
-    </div>
-  </div>
-
-  <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+<section aria-labelledby="profile-heading" class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+  <!-- Bloque izquierdo: Identidad -->
+  <div class="lg:col-span-5 flex items-start gap-5">
     {showPhoto && (
       <img
         src="/avatar.jpg"
-        alt={`Foto de perfil de ${profile.name}`}
-        class="w-20 h-20 rounded-lg object-cover border border-[var(--border-card)] shrink-0"
+        alt={`Foto de ${profile.name}`}
+        class="w-20 h-20 rounded-xl object-cover border border-[var(--border-subtle)] shrink-0"
       />
     )}
     <div class="space-y-1.5">
-      <h1 id="profile-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)]">
+      <h1 id="profile-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
         {profile.name}
       </h1>
-      <p class="font-mono text-sm sm:text-base font-medium text-[var(--accent)]">
-        &gt; {profile.role}
+      <p class="text-base sm:text-lg font-medium text-[var(--accent)]">
+        {profile.role}
+      </p>
+      <p class="text-xs sm:text-sm text-[var(--text-muted)] flex items-center gap-1.5 pt-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0" aria-hidden="true">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>{profile.location}</span>
       </p>
     </div>
   </div>
 
-  <p class="text-[var(--text-secondary)] leading-relaxed text-sm sm:text-base max-w-2xl">
-    {profile.bio}
-  </p>
+  <!-- Bloque derecho: Bio + Acciones de contacto -->
+  <div class="lg:col-span-7 flex flex-col justify-between gap-6 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
+    <p class="text-[var(--text-secondary)] leading-relaxed text-base sm:text-lg">
+      {profile.bio}
+    </p>
 
-  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)] pt-3 border-t border-[var(--border-card)]">
-    <span>BASE: <strong class="font-normal text-[var(--text-secondary)]">{profile.location}</strong></span>
-    <span>STACK: <strong class="font-normal text-[var(--text-secondary)]">ASIR + DAW</strong></span>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <button
+        type="button"
+        id="copy-email-btn"
+        data-email={profile.email}
+        data-copy-text={profile.email}
+        data-copied-text={ui.copied}
+        title="Copiar dirección de correo"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors cursor-pointer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-[var(--accent)]" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span id="copy-email-label">{profile.email}</span>
+      </button>
+
+      {profile.github && (
+        <a
+          href={profile.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Perfil de GitHub"
+          title="GitHub"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      )}
+
+      {profile.linkedin && (
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Perfil de LinkedIn"
+          title="LinkedIn"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      )}
+
+      {showPhone && profile.phone && (
+        <a
+          href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+          aria-label="Teléfono de contacto"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-[var(--accent)]" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          <span>{profile.phone}</span>
+        </a>
+      )}
+    </div>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+
+  if (copyBtn && copyLabel) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.getAttribute('data-email') || '';
+      const originalText = copyBtn.getAttribute('data-copy-text') || email;
+      const copiedText = copyBtn.getAttribute('data-copied-text') || '¡Copiado!';
+
+      try {
+        await navigator.clipboard.writeText(email);
+        copyLabel.textContent = copiedText;
+        copyBtn.style.borderColor = 'var(--accent)';
+        setTimeout(() => {
+          copyLabel.textContent = originalText;
+          copyBtn.style.borderColor = '';
+        }, 1800);
+      } catch {
+        window.location.href = `mailto:${email}`;
+      }
+    });
+  }
+</script>

@@ -1,36 +1,28 @@
 ---
 import type { SkillCategory } from '../../types/portfolio';
+import TechIcon from '../TechIcon.astro';
 
 interface Props {
-  title: string;
   skills: SkillCategory[];
 }
 
-const { title, skills } = Astro.props;
+const { skills } = Astro.props;
 ---
 
-<section aria-labelledby="skills-heading" class="bento-card h-full flex flex-col justify-between">
-  <div class="pt-1">
-    <h2 id="skills-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)] mb-5">
-      05 // {title}
-    </h2>
-
-    <div class="space-y-4">
-      {skills.map((group) => (
-        <div class="bento-subcard p-3.5 space-y-2.5">
-          <h3 class="text-xs font-mono uppercase tracking-wider text-[var(--text-secondary)] flex items-center justify-between">
-            <span>{group.category}</span>
-            <span class="text-[10px] text-[var(--text-muted)]">[{group.items.length}]</span>
-          </h3>
-          <ul class="flex flex-wrap gap-1.5">
-            {group.items.map((skill) => (
-              <li class="px-2.5 py-1 text-xs font-mono rounded bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-card)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors">
-                {skill}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+<div class="divide-y divide-[var(--border-subtle)]">
+  {skills.map((group) => (
+    <section class="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+      <h3 class="md:col-span-3 text-sm sm:text-base font-semibold text-[var(--text-primary)]">
+        {group.category}
+      </h3>
+      <ul class="md:col-span-9 flex flex-wrap gap-2.5">
+        {group.items.map((skill) => (
+          <li class="inline-flex items-center gap-2.5 px-3.5 py-2 text-xs sm:text-sm rounded-lg bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors">
+            <TechIcon name={skill} />
+            <span>{skill}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>

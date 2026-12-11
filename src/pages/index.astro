@@ -4,7 +4,6 @@ import { siteConfig } from '../config/site';
 import { esData } from '../data/es';
 
 import ProfileCard from '../components/bento/ProfileCard.astro';
-import ContactCard from '../components/bento/ContactCard.astro';
 import SkillsCard from '../components/bento/SkillsCard.astro';
 import ExperienceCard from '../components/bento/ExperienceCard.astro';
 import EducationCard from '../components/bento/EducationCard.astro';
@@ -25,128 +24,224 @@ const hasCertificates = features.showCertificates && data.certificates.length > 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={`${data.profile.name} - ${data.profile.role}`} />
-    <title>{data.profile.name} // Portfolio</title>
+    <title>{data.profile.name} | Portfolio</title>
 
-    <!-- Tipografías de ingeniería: Space Grotesk + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Evita parpadeo blanco/oscuro antes de pintar la página -->
     <script is:inline>
-      const savedTheme = localStorage.getItem('theme');
-      if (savedTheme === 'light') {
+      if (localStorage.getItem('theme') === 'light') {
         document.documentElement.classList.add('light');
       }
     </script>
   </head>
-  <body class="min-h-screen antialiased selection:bg-amber-500/30">
+  <body class="min-h-screen flex flex-col antialiased">
     <a
-      href="#main-grid"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded focus:bg-[var(--accent)] focus:text-black focus:font-mono focus:font-bold"
+      href="#workspace-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[var(--accent)] focus:text-white focus:font-medium"
     >
       Saltar al contenido principal
     </a>
 
-    <!-- Cabecera técnica -->
-    <header class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex flex-wrap items-center justify-between gap-4">
-      <div class="font-mono text-xs text-[var(--text-muted)] flex items-center gap-2">
-        <span class="text-[var(--accent)]">●</span>
-        <span>~/sys/<span class="text-[var(--text-primary)] font-medium">martin-arriagada</span></span>
-      </div>
+    <!-- Zona superior abierta con línea divisoria completa -->
+    <div class="border-b border-[var(--border-subtle)]">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
+        <!-- Barra superior mínima con botón de tema -->
+        <header class="pt-6 flex items-center justify-end">
+          <button
+            type="button"
+            id="theme-toggle"
+            aria-label="Cambiar entre modo claro y oscuro"
+            title="Cambiar tema"
+            class="p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+          >
+            <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 hidden" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+        </header>
 
-      <div class="flex items-center gap-4 sm:gap-6">
-        <nav aria-label="Navegación principal" class="hidden sm:flex items-center gap-4 text-xs font-mono text-[var(--text-secondary)]">
-          <a href="#experience-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.experience}</a>
-          <a href="#education-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.education}</a>
-          <a href="#skills-heading" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.skills}</a>
+        <!-- Perfil y contacto en ancho completo -->
+        <ProfileCard
+          profile={data.profile}
+          ui={data.ui}
+          showPhoto={features.showPhoto}
+          showPhone={features.showPhone}
+        />
+
+        <!-- Barra de pestañas del Workspace integrada en el borde inferior -->
+        <nav role="tablist" aria-label="Secciones del portafolio" class="flex flex-wrap gap-2 sm:gap-6 -mb-px">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-trajectory"
+            id="tab-trajectory"
+            data-tab="trajectory"
+            class="workspace-tab active-tab py-3.5 text-sm sm:text-base font-medium border-b-2 transition-colors cursor-pointer"
+          >
+            Trayectoria
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-skills"
+            id="tab-skills"
+            data-tab="skills"
+            class="workspace-tab inactive-tab py-3.5 text-sm sm:text-base font-medium border-b-2 transition-colors cursor-pointer"
+          >
+            {data.ui.sections.skills}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-about"
+            id="tab-about"
+            data-tab="about"
+            class="workspace-tab inactive-tab py-3.5 text-sm sm:text-base font-medium border-b-2 transition-colors cursor-pointer"
+          >
+            {data.ui.sections.languages}
+          </button>
+
           {hasProjects && (
-            <a href="#projects" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.projects}</a>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-projects"
+              id="tab-projects"
+              data-tab="projects"
+              class="workspace-tab inactive-tab py-3.5 text-sm sm:text-base font-medium border-b-2 transition-colors cursor-pointer"
+            >
+              {data.ui.sections.projects}
+            </button>
           )}
+
           {hasCertificates && (
-            <a href="#certificates" class="hover:text-[var(--accent)] transition-colors">{data.ui.sections.certificates}</a>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-certificates"
+              id="tab-certificates"
+              data-tab="certificates"
+              class="workspace-tab inactive-tab py-3.5 text-sm sm:text-base font-medium border-b-2 transition-colors cursor-pointer"
+            >
+              {data.ui.sections.certificates}
+            </button>
           )}
         </nav>
-
-        <!-- Selector Modo Oscuro / Claro -->
-        <button
-          type="button"
-          id="theme-toggle"
-          aria-label="Cambiar tema visual"
-          class="px-2.5 py-1 rounded text-xs font-mono border border-[var(--border-card)] bg-[var(--bg-card)] text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors cursor-pointer"
-        >
-          <span id="theme-label">LIGHT MODE</span>
-        </button>
       </div>
-    </header>
+    </div>
 
-    <!-- Tablero Bento Grid Asimétrico -->
-    <main id="main-grid" class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- Fila superior: Identidad (8 cols) + Contacto (4 cols) -->
-        <ProfileCard profile={data.profile} showPhoto={features.showPhoto} />
-        <ContactCard profile={data.profile} ui={data.ui} showPhone={features.showPhone} />
-
-        <!-- Bloque central asimétrico: Columna izquierda apilada (6 cols) + Columna derecha alta (6 cols) -->
-        <div class="md:col-span-2 lg:col-span-6 flex flex-col gap-4">
+    <!-- Área principal del Workspace en ancho completo -->
+    <main id="workspace-content" class="flex-1 max-w-7xl w-full mx-auto px-6 sm:px-10 lg:px-12 py-10">
+      <!-- Pestaña 1: Trayectoria en dos columnas paralelas -->
+      <div id="panel-trajectory" role="tabpanel" aria-labelledby="tab-trajectory" class="workspace-panel grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+        <div class="lg:col-span-6">
           <ExperienceCard title={data.ui.sections.experience} experience={data.experience} />
+        </div>
+        <div class="lg:col-span-6 lg:border-l lg:border-[var(--border-subtle)] lg:pl-12">
           <EducationCard title={data.ui.sections.education} education={data.education} />
         </div>
-
-        <div class="md:col-span-2 lg:col-span-6">
-          <SkillsCard title={data.ui.sections.skills} skills={data.skills} />
-        </div>
-
-        <!-- Secciones dinámicas ocultas hasta activar en site.ts -->
-        {hasProjects && (
-          <ProjectsSection
-            title={data.ui.sections.projects}
-            filterAllLabel={data.ui.filterAll}
-            projects={data.projects}
-          />
-        )}
-
-        {hasCertificates && (
-          <CertificatesSection
-            title={data.ui.sections.certificates}
-            certificates={data.certificates}
-          />
-        )}
-
-        <!-- Fila inferior: Idiomas & Aptitudes -->
-        <MetaCard
-          title={data.ui.sections.languages}
-          languages={data.languages}
-          softSkills={data.softSkills}
-        />
       </div>
+
+      <!-- Pestaña 2: Stack Técnico como matriz abierta -->
+      <div id="panel-skills" role="tabpanel" aria-labelledby="tab-skills" class="workspace-panel hidden">
+        <SkillsCard skills={data.skills} />
+      </div>
+
+      <!-- Pestaña 3: Idiomas & Aptitudes -->
+      <div id="panel-about" role="tabpanel" aria-labelledby="tab-about" class="workspace-panel hidden">
+        <MetaCard languages={data.languages} softSkills={data.softSkills} />
+      </div>
+
+      <!-- Pestaña 4: Proyectos (oculta hasta activar showProjects) -->
+      {hasProjects && (
+        <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" class="workspace-panel hidden">
+          <ProjectsSection filterAllLabel={data.ui.filterAll} projects={data.projects} />
+        </div>
+      )}
+
+      <!-- Pestaña 5: Certificaciones (oculta hasta activar showCertificates) -->
+      {hasCertificates && (
+        <div id="panel-certificates" role="tabpanel" aria-labelledby="tab-certificates" class="workspace-panel hidden">
+          <CertificatesSection certificates={data.certificates} />
+        </div>
+      )}
     </main>
 
-    <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
-      <span>BUILD // {new Date().getFullYear()} {data.profile.name.toUpperCase()}</span>
-      <span>ASTRO + TYPESCRIPT</span>
+    <footer class="border-t border-[var(--border-subtle)] mt-auto">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+        <span>© {new Date().getFullYear()} {data.profile.name}</span>
+        <span>{data.profile.location}</span>
+      </div>
     </footer>
+
+    <style>
+      .active-tab {
+        border-color: var(--accent);
+        color: var(--text-primary);
+      }
+      .inactive-tab {
+        border-color: transparent;
+        color: var(--text-muted);
+      }
+      .inactive-tab:hover {
+        color: var(--text-secondary);
+      }
+    </style>
 
     <script>
       const toggleBtn = document.getElementById('theme-toggle');
-      const themeLabel = document.getElementById('theme-label');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
       const root = document.documentElement;
 
-      function updateLabel() {
-        if (!themeLabel) return;
+      function syncThemeIcons() {
         const isLight = root.classList.contains('light');
-        themeLabel.textContent = isLight ? 'DARK MODE' : 'LIGHT MODE';
+        iconSun?.classList.toggle('hidden', isLight);
+        iconMoon?.classList.toggle('hidden', !isLight);
       }
 
-      updateLabel();
+      syncThemeIcons();
 
       toggleBtn?.addEventListener('click', () => {
         const isLight = root.classList.toggle('light');
         localStorage.setItem('theme', isLight ? 'light' : 'dark');
-        updateLabel();
+        syncThemeIcons();
+      });
+
+      const tabs = document.querySelectorAll<HTMLButtonElement>('.workspace-tab');
+      const panels = document.querySelectorAll<HTMLElement>('.workspace-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.classList.toggle('active-tab', isSelected);
+            t.classList.toggle('inactive-tab', !isSelected);
+          });
+
+          panels.forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `panel-${target}`);
+          });
+        });
       });
     </script>
   </body>

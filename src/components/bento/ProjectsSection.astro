@@ -1,83 +1,78 @@
 ---
 import type { ProjectItem } from '../../types/portfolio';
+import TechIcon from '../TechIcon.astro';
 
 interface Props {
-  title: string;
   filterAllLabel: string;
   projects: ProjectItem[];
 }
 
-const { title, filterAllLabel, projects } = Astro.props;
+const { filterAllLabel, projects } = Astro.props;
 const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="bento-card md:col-span-2 lg:col-span-12 space-y-6">
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-    <h2 id="projects-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)]">
-      07 // {title}
-    </h2>
-
-    <div role="group" aria-label="Filtrar proyectos por categoría" class="flex flex-wrap gap-2">
+<div class="space-y-8">
+  <div role="group" aria-label="Filtrar proyectos" class="flex flex-wrap gap-2">
+    <button
+      type="button"
+      data-filter="all"
+      aria-pressed="true"
+      class="filter-btn active-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+    >
+      {filterAllLabel}
+    </button>
+    {uniqueTags.map((tag) => (
       <button
         type="button"
-        data-filter="all"
-        aria-pressed="true"
-        class="filter-btn active-filter px-3 py-1.5 rounded text-xs font-mono transition-colors cursor-pointer"
+        data-filter={tag}
+        aria-pressed="false"
+        class="filter-btn inactive-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
       >
-        {filterAllLabel}
+        {tag}
       </button>
-      {uniqueTags.map((tag) => (
-        <button
-          type="button"
-          data-filter={tag}
-          aria-pressed="false"
-          class="filter-btn inactive-filter px-3 py-1.5 rounded text-xs font-mono transition-colors cursor-pointer"
-        >
-          {tag}
-        </button>
-      ))}
-    </div>
+    ))}
   </div>
 
-  <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
     {projects.map((project) => (
       <article
         data-tags={project.tags.join(',')}
-        class="project-card bento-subcard p-5 flex flex-col justify-between gap-4 hover:border-[var(--accent)] transition-colors"
+        class="project-card flex flex-col justify-between gap-5 pt-5 border-t border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors"
       >
-        <div class="space-y-2.5">
+        <div class="space-y-3">
           <div class="flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (
               <span
-                class="text-[11px] font-mono px-2 py-0.5 rounded border"
-                style="background-color: var(--accent-soft); color: var(--accent); border-color: var(--accent-border);"
+                class="text-xs font-medium px-2.5 py-0.5 rounded"
+                style="background-color: var(--accent-soft); color: var(--accent);"
               >
                 {tag}
               </span>
             ))}
           </div>
-          <h3 class="text-base font-bold text-[var(--text-primary)]">{project.title}</h3>
+          <h3 class="text-lg font-bold text-[var(--text-primary)]">{project.title}</h3>
           <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{project.description}</p>
         </div>
 
-        <div class="space-y-3 pt-3 border-t border-[var(--border-card)]">
-          <div class="flex flex-wrap gap-1.5">
+        <div class="space-y-4">
+          <div class="flex flex-wrap gap-2">
             {project.tech.map((t) => (
-              <span class="text-xs font-mono text-[var(--text-secondary)] bg-[var(--bg-card)] px-2 py-0.5 rounded border border-[var(--border-card)]">
-                {t}
+              <span class="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] px-2.5 py-1 rounded border border-[var(--border-subtle)]">
+                <TechIcon name={t} />
+                <span>{t}</span>
               </span>
             ))}
           </div>
 
-          <div class="flex items-center gap-4 text-xs font-mono">
+          <div class="flex items-center gap-5 text-xs sm:text-sm font-medium">
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
-                SRC ↗
+                Repositorio ↗
               </a>
             )}
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
-                LIVE ↗
+                Demo en vivo ↗
               </a>
             )}
           </div>
@@ -85,22 +80,21 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
       </article>
     ))}
   </div>
-</section>
+</div>
 
 <style>
   .active-filter {
     background-color: var(--accent);
-    color: #111110;
-    font-weight: 700;
+    color: #ffffff;
     border: 1px solid var(--accent);
   }
   .inactive-filter {
     background-color: var(--bg-surface);
     color: var(--text-secondary);
-    border: 1px solid var(--border-card);
+    border: 1px solid var(--border-subtle);
   }
   .inactive-filter:hover {
-    border-color: var(--accent);
+    border-color: var(--border-strong);
     color: var(--text-primary);
   }
 </style>

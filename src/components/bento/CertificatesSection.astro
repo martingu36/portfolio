@@ -2,37 +2,30 @@
 import type { CertificateItem } from '../../types/portfolio';
 
 interface Props {
-  title: string;
   certificates: CertificateItem[];
 }
 
-const { title, certificates } = Astro.props;
+const { certificates } = Astro.props;
 ---
 
-<section id="certificates" aria-labelledby="certificates-heading" class="bento-card md:col-span-2 lg:col-span-12 space-y-4">
-  <h2 id="certificates-heading" class="font-mono text-[11px] tracking-widest uppercase text-[var(--text-muted)] pt-1">
-    08 // {title}
-  </h2>
-
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {certificates.map((cert) => (
-      <article class="bento-subcard p-4 flex flex-col justify-between gap-2">
-        <div>
-          <span class="text-xs font-mono text-[var(--text-muted)]">{cert.date}</span>
-          <h3 class="text-sm font-bold text-[var(--text-primary)] mt-1">{cert.title}</h3>
-          <p class="text-xs font-mono text-[var(--text-secondary)]">{cert.issuer}</p>
-        </div>
-        {cert.credentialUrl && (
-          <a
-            href={cert.credentialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-mono text-[var(--accent)] hover:underline mt-2 inline-block"
-          >
-            VERIFY ↗
-          </a>
-        )}
-      </article>
-    ))}
-  </div>
-</section>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+  {certificates.map((cert) => (
+    <article class="pt-5 border-t border-[var(--border-subtle)] flex flex-col justify-between gap-3">
+      <div>
+        <span class="text-xs font-mono text-[var(--text-muted)]">{cert.date}</span>
+        <h3 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] mt-1">{cert.title}</h3>
+        <p class="text-sm text-[var(--text-secondary)]">{cert.issuer}</p>
+      </div>
+      {cert.credentialUrl && (
+        <a
+          href={cert.credentialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs sm:text-sm font-medium text-[var(--accent)] hover:underline inline-block"
+        >
+          Ver credencial ↗
+        </a>
+      )}
+    </article>
+  ))}
+</div>
