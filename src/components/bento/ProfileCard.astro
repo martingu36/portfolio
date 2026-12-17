@@ -11,47 +11,36 @@ interface Props {
 const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
 ---
 
-<section aria-labelledby="profile-heading" class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-  <!-- Bloque izquierdo: Identidad -->
-  <div class="lg:col-span-5 flex items-start gap-5">
+<!-- Perfil: el nombre y el rol viven en el índice lateral -->
+<div class="max-w-3xl space-y-8">
     {showPhoto && (
       <img
         src="/avatar.jpg"
-        alt={`Foto de ${profile.name}`}
-        class="w-20 h-20 rounded-xl object-cover border border-[var(--border-subtle)] shrink-0"
+        alt={`${ui.a11y.photoAlt} ${profile.name}`}
+        class="w-24 h-24 rounded-xl object-cover border border-[var(--border-subtle)]"
       />
     )}
-    <div class="space-y-1.5">
-      <h1 id="profile-heading" class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
-        {profile.name}
-      </h1>
-      <p class="text-base sm:text-lg font-medium text-[var(--accent)]">
-        {profile.role}
-      </p>
-      <p class="text-xs sm:text-sm text-[var(--text-muted)] flex items-center gap-1.5 pt-1">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0" aria-hidden="true">
-          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-          <circle cx="12" cy="10" r="3"/>
-        </svg>
-        <span>{profile.location}</span>
-      </p>
-    </div>
-  </div>
 
-  <!-- Bloque derecho: Bio + Acciones de contacto -->
-  <div class="lg:col-span-7 flex flex-col justify-between gap-6 lg:border-l lg:border-[var(--border-subtle)] lg:pl-8">
-    <p class="text-[var(--text-secondary)] leading-relaxed text-base sm:text-lg">
+    <p class="text-[var(--text-secondary)] leading-relaxed text-lg sm:text-xl lg:text-2xl">
       {profile.bio}
     </p>
 
-    <div class="flex flex-wrap items-center gap-2.5">
+    <p class="text-sm sm:text-base text-[var(--text-muted)] flex items-center gap-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 shrink-0" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>{profile.location}</span>
+    </p>
+
+    <div class="flex flex-wrap items-center gap-2.5 pt-2">
       <button
         type="button"
         id="copy-email-btn"
         data-email={profile.email}
         data-copy-text={profile.email}
         data-copied-text={ui.copied}
-        title="Copiar dirección de correo"
+        title={ui.a11y.copyEmailTitle}
         class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors cursor-pointer"
       >
         <img src="/icons/ui/gmail.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain" />
@@ -63,7 +52,7 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
           href={profile.github}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Perfil de GitHub"
+          aria-label={ui.a11y.githubProfile}
           title="GitHub"
           class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
         >
@@ -78,7 +67,7 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
           href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Perfil de LinkedIn"
+          aria-label={ui.a11y.linkedinProfile}
           title="LinkedIn"
           class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
         >
@@ -90,7 +79,7 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
       {showPhone && profile.phone && (
         <a
           href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-          aria-label="Teléfono de contacto"
+          aria-label={ui.a11y.phone}
           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true">
@@ -100,14 +89,15 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
         </a>
       )}
     </div>
-  </div>
-</section>
+</div>
 
 <script>
-  const copyBtn = document.getElementById('copy-email-btn');
-  const copyLabel = document.getElementById('copy-email-label');
+  // Con View Transitions los scripts se ejecutan una sola vez: re-enlazamos en cada carga de página
+  document.addEventListener('astro:page-load', () => {
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyLabel = document.getElementById('copy-email-label');
+    if (!copyBtn || !copyLabel) return;
 
-  if (copyBtn && copyLabel) {
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.getAttribute('data-email') || '';
       const originalText = copyBtn.getAttribute('data-copy-text') || email;
@@ -125,5 +115,5 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
         window.location.href = `mailto:${email}`;
       }
     });
-  }
+  });
 </script>

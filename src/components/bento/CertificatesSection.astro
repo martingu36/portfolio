@@ -3,9 +3,10 @@ import type { CertificateItem } from '../../types/portfolio';
 
 interface Props {
   certificates: CertificateItem[];
+  viewCredentialLabel: string;
 }
 
-const { certificates } = Astro.props;
+const { certificates, viewCredentialLabel } = Astro.props;
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
@@ -23,7 +24,7 @@ const { certificates } = Astro.props;
           rel="noopener noreferrer"
           class="text-xs sm:text-sm font-medium text-[var(--accent)] hover:underline inline-block"
         >
-          Ver credencial ↗
+          {viewCredentialLabel} ↗
         </a>
       )}
     </article>

@@ -37,6 +37,10 @@ export interface ProjectItem {
 }
 
 export interface PortfolioData {
+  meta: {
+    lang: string; // Código BCP 47 para <html lang>, ej: 'es', 'ca', 'en'
+    titleSuffix: string;
+  };
   profile: {
     name: string;
     role: string;
@@ -50,6 +54,7 @@ export interface PortfolioData {
   };
   ui: {
     sections: {
+      trajectory: string;
       about: string;
       skills: string;
       experience: string;
@@ -62,6 +67,29 @@ export interface PortfolioData {
     filterAll: string;
     copyEmail: string;
     copied: string;
+    labels: {
+      languages: string;
+      softSkills: string;
+      current: string;
+      viewCredential: string;
+      repository: string;
+      liveDemo: string;
+    };
+    controls: {
+      navigate: string;
+      select: string;
+      back: string;
+    };
+    a11y: {
+      skipToContent: string;
+      mainMenu: string;
+      filterProjects: string;
+      copyEmailTitle: string;
+      githubProfile: string;
+      linkedinProfile: string;
+      phone: string;
+      photoAlt: string; // Se antepone al nombre: "Foto de Martín..."
+    };
   };
   skills: SkillCategory[];
   experience: ExperienceItem[];

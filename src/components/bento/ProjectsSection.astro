@@ -1,25 +1,25 @@
 ---
-import type { ProjectItem } from '../../types/portfolio';
+import type { PortfolioData, ProjectItem } from '../../types/portfolio';
 import TechIcon from '../TechIcon.astro';
 
 interface Props {
-  filterAllLabel: string;
+  ui: PortfolioData['ui'];
   projects: ProjectItem[];
 }
 
-const { filterAllLabel, projects } = Astro.props;
+const { ui, projects } = Astro.props;
 const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
 ---
 
 <div class="space-y-8">
-  <div role="group" aria-label="Filtrar proyectos" class="flex flex-wrap gap-2">
+  <div role="group" aria-label={ui.a11y.filterProjects} class="flex flex-wrap gap-2">
     <button
       type="button"
       data-filter="all"
       aria-pressed="true"
       class="filter-btn active-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
     >
-      {filterAllLabel}
+      {ui.filterAll}
     </button>
     {uniqueTags.map((tag) => (
       <button
@@ -67,12 +67,12 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
           <div class="flex items-center gap-5 text-xs sm:text-sm font-medium">
             {project.repoUrl && (
               <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
-                Repositorio ↗
+                {ui.labels.repository} ↗
               </a>
             )}
             {project.demoUrl && (
               <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
-                Demo en vivo ↗
+                {ui.labels.liveDemo} ↗
               </a>
             )}
           </div>
@@ -100,23 +100,26 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
 </style>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
-  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+  // Con View Transitions los scripts se ejecutan una sola vez: re-enlazamos en cada carga de página
+  document.addEventListener('astro:page-load', () => {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
 
-  buttons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.getAttribute('data-filter') || 'all';
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter') || 'all';
 
-      buttons.forEach((b) => {
-        const isActive = b === btn;
-        b.setAttribute('aria-pressed', String(isActive));
-        b.classList.toggle('active-filter', isActive);
-        b.classList.toggle('inactive-filter', !isActive);
-      });
+        buttons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', String(isActive));
+          b.classList.toggle('active-filter', isActive);
+          b.classList.toggle('inactive-filter', !isActive);
+        });
 
-      cards.forEach((card) => {
-        const tags = (card.getAttribute('data-tags') || '').split(',');
-        card.classList.toggle('hidden', selected !== 'all' && !tags.includes(selected));
+        cards.forEach((card) => {
+          const tags = (card.getAttribute('data-tags') || '').split(',');
+          card.classList.toggle('hidden', selected !== 'all' && !tags.includes(selected));
+        });
       });
     });
   });

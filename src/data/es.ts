@@ -1,6 +1,10 @@
 import type { PortfolioData } from '../types/portfolio';
 
 export const esData: PortfolioData = {
+  meta: {
+    lang: 'es',
+    titleSuffix: 'Portfolio',
+  },
   profile: {
     name: 'Martín Arriagada Curihual',
     role: 'Desarrollador Web & Administrador de Sistemas',
@@ -14,6 +18,7 @@ export const esData: PortfolioData = {
   },
   ui: {
     sections: {
+      trajectory: 'Trayectoria',
       about: 'Perfil',
       skills: 'Stack Técnico',
       experience: 'Experiencia',
@@ -26,6 +31,29 @@ export const esData: PortfolioData = {
     filterAll: 'Todos',
     copyEmail: 'Copiar email',
     copied: '¡Copiado!',
+    labels: {
+      languages: 'Idiomas',
+      softSkills: 'Aptitudes profesionales',
+      current: 'En curso',
+      viewCredential: 'Ver credencial',
+      repository: 'Repositorio',
+      liveDemo: 'Demo en vivo',
+    },
+    controls: {
+      navigate: 'Navegar',
+      select: 'Seleccionar',
+      back: 'Volver al menú',
+    },
+    a11y: {
+      skipToContent: 'Saltar al contenido principal',
+      mainMenu: 'Menú principal',
+      filterProjects: 'Filtrar proyectos',
+      copyEmailTitle: 'Copiar dirección de correo',
+      githubProfile: 'Perfil de GitHub',
+      linkedinProfile: 'Perfil de LinkedIn',
+      phone: 'Teléfono de contacto',
+      photoAlt: 'Foto de',
+    },
   },
   skills: [
     {

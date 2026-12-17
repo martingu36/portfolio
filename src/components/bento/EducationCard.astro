@@ -4,9 +4,10 @@ import type { EducationItem } from '../../types/portfolio';
 interface Props {
   title: string;
   education: EducationItem[];
+  currentLabel: string;
 }
 
-const { title, education } = Astro.props;
+const { title, education, currentLabel } = Astro.props;
 ---
 
 <section aria-labelledby="education-heading" class="space-y-6">
@@ -29,7 +30,7 @@ const { title, education } = Astro.props;
               class="text-xs font-medium px-2 py-0.5 rounded"
               style="background-color: var(--accent-soft); color: var(--accent);"
             >
-              En curso
+              {currentLabel}
             </span>
           )}
         </div>
