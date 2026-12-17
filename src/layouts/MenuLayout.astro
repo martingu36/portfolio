@@ -47,7 +47,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
 
@@ -71,7 +71,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
         class="lg:col-span-4 xl:col-span-3 flex flex-col px-6 sm:px-10 lg:px-12 pt-8 lg:pt-14 pb-6 lg:pb-10"
       >
         <a href={sectionHref('about', lang)} class="block group">
-          <span class="block text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
+          <span class="block font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)] leading-tight">
             {data.profile.name}
           </span>
           <span class="block mt-1.5 text-sm sm:text-base font-medium text-[var(--accent)]">
@@ -132,7 +132,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
         transition:animate={panelTransition}
         class="lg:col-span-8 xl:col-span-9 lg:overflow-y-auto px-6 sm:px-10 lg:px-16 py-10 lg:py-14 focus:outline-none"
       >
-        <h1 class="panel-title text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-10">
+        <h1 class="panel-title text-3xl sm:text-4xl lg:text-5xl font-bold text-[var(--text-primary)] mb-10">
           {currentLabel}
         </h1>
         <div class="panel-body">

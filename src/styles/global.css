@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Tipografías: display (menú y títulos), sans (texto), mono (etiquetas y teclas) */
+@theme {
+  --font-display: 'Chakra Petch', system-ui, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
 :root {
   --bg-canvas: #121211;
   --bg-surface: #1b1a18;
@@ -31,7 +38,12 @@ html.light {
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: var(--font-sans);
+  }
+
+  /* Títulos con la fuente display */
+  h1, h3 {
+    font-family: var(--font-display);
   }
 
   body {
@@ -41,8 +53,8 @@ html.light {
       var(--bg-canvas);
   }
 
-  code, pre, kbd, .font-mono {
-    font-family: 'JetBrains Mono', monospace;
+  code, pre, kbd {
+    font-family: var(--font-mono);
   }
 
   :focus-visible {
@@ -68,7 +80,7 @@ html.light .theme-icon-light {
   padding: 0.25rem 0;
   font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
   color: var(--text-muted);
   transition: color 0.15s ease, padding-left 0.18s ease;
 }
@@ -229,7 +241,7 @@ kbd {
   transform: translate(-50%, -4px);
   padding: 0.2rem 0.55rem;
   white-space: nowrap;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-primary);
   background: var(--bg-surface);
