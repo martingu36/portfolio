@@ -19,11 +19,9 @@ export const enData: PortfolioData = {
       skills: 'Tech Stack',
       experience: 'Experience',
       education: 'Education',
-      languages: 'Languages & Skills',
       projects: 'Projects',
       certificates: 'Certifications',
     },
-    filterAll: 'All',
     copied: 'Copied!',
     labels: {
       languages: 'Languages',
@@ -36,6 +34,7 @@ export const enData: PortfolioData = {
       emptyProjectsLink: 'View GitHub',
       emptyCertificates: 'Coming soon.',
       downloadCv: 'Download CV',
+      contact: 'Contact',
     },
     notFound: {
       title: 'Section not found',
@@ -51,7 +50,6 @@ export const enData: PortfolioData = {
       skipToContent: 'Skip to main content',
       mainMenu: 'Main menu',
       languageSwitcher: 'Language',
-      filterProjects: 'Filter projects',
       copyEmailTitle: 'Copy email address',
       githubProfile: 'GitHub profile',
       linkedinProfile: 'LinkedIn profile',

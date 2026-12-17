@@ -1,27 +1,39 @@
 ---
 import type { PortfolioData } from '../../types/portfolio';
+import MetaCard from './MetaCard.astro';
 
 interface Props {
-  profile: PortfolioData['profile'];
-  ui: PortfolioData['ui'];
+  data: PortfolioData;
   showPhoto?: boolean;
-  cvHref?: string | null;
 }
 
-const { profile, ui, showPhoto = false, cvHref = null } = Astro.props;
+const { data, showPhoto = false } = Astro.props;
+const { profile, ui } = data;
 ---
 
-<!-- Perfil: el nombre y el rol viven en el índice lateral -->
-<div class="max-w-3xl space-y-8">
+<!-- Portada: el nombre y el rol se desplazan al índice lateral al cambiar de sección (y vuelven aquí) -->
+<div class="space-y-14 lg:space-y-16">
+  <header class="profile-hero">
     {showPhoto && (
       <img
         src="/avatar.jpg"
         alt={`${ui.a11y.photoAlt} ${profile.name}`}
-        class="w-24 h-24 rounded-xl object-cover border border-[var(--border-subtle)]"
+        class="w-24 h-24 mb-8 rounded-xl object-cover border border-[var(--border-subtle)]"
       />
     )}
+    <h1
+      transition:name="profile-name"
+      class="w-fit max-w-4xl text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] text-[var(--text-primary)]"
+    >
+      {profile.name}
+    </h1>
+    <p transition:name="profile-role" class="w-fit mt-4 text-lg sm:text-xl lg:text-2xl font-medium text-[var(--accent)]">
+      {profile.role}
+    </p>
+  </header>
 
-    <p class="text-[var(--text-secondary)] leading-relaxed text-lg sm:text-xl lg:text-2xl">
+  <div class="max-w-3xl space-y-6">
+    <p class="text-[var(--text-secondary)] leading-relaxed text-lg sm:text-xl">
       {profile.bio}
     </p>
 
@@ -34,17 +46,6 @@ const { profile, ui, showPhoto = false, cvHref = null } = Astro.props;
     </p>
 
     <div class="flex flex-wrap items-center gap-2.5 pt-2">
-      {cvHref && (
-        <a
-          href={cvHref}
-          download={`CV - ${profile.name}.pdf`}
-          class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent)] text-[var(--bg-canvas)] hover:brightness-110 transition"
-        >
-          <img src="/icons/ui/download.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain" />
-          <span>{ui.labels.downloadCv}</span>
-        </a>
-      )}
-
       <button
         type="button"
         id="copy-email-btn"
@@ -87,6 +88,9 @@ const { profile, ui, showPhoto = false, cvHref = null } = Astro.props;
         </a>
       )}
     </div>
+  </div>
+
+  <MetaCard languages={data.languages} softSkills={data.softSkills} labels={ui.labels} />
 </div>
 
 <script>

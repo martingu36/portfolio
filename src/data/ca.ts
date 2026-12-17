@@ -19,11 +19,9 @@ export const caData: PortfolioData = {
       skills: 'Stack Tècnic',
       experience: 'Experiència',
       education: 'Formació',
-      languages: 'Idiomes & Aptituds',
       projects: 'Projectes',
       certificates: 'Certificacions',
     },
-    filterAll: 'Tots',
     copied: 'Copiat!',
     labels: {
       languages: 'Idiomes',
@@ -36,6 +34,7 @@ export const caData: PortfolioData = {
       emptyProjectsLink: 'Veure GitHub',
       emptyCertificates: 'En preparació.',
       downloadCv: 'Descarregar CV',
+      contact: 'Contacte',
     },
     notFound: {
       title: 'Secció no trobada',
@@ -51,7 +50,6 @@ export const caData: PortfolioData = {
       skipToContent: 'Salta al contingut principal',
       mainMenu: 'Menú principal',
       languageSwitcher: 'Idioma',
-      filterProjects: 'Filtra projectes',
       copyEmailTitle: "Copia l'adreça de correu",
       githubProfile: 'Perfil de GitHub',
       linkedinProfile: 'Perfil de LinkedIn',

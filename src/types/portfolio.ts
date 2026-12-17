@@ -32,7 +32,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  tags: string[]; // Categorías para el filtro, ej: ['Web', 'Sistemas']
+  tags: string[]; // Categorías, ej: ['Web', 'Sistemas']
   tech: string[]; // Nombres que reconoce TechIcon, ej: ['Laravel', 'MySQL']
   repoUrl?: string;
   demoUrl?: string;
@@ -59,11 +59,9 @@ export interface PortfolioData {
       skills: string;
       experience: string;
       education: string;
-      languages: string;
       projects: string;
       certificates: string;
     };
-    filterAll: string;
     copied: string;
     labels: {
       languages: string;
@@ -76,6 +74,7 @@ export interface PortfolioData {
       emptyProjectsLink: string;
       emptyCertificates: string;
       downloadCv: string;
+      contact: string;
     };
     notFound: {
       title: string;
@@ -91,7 +90,6 @@ export interface PortfolioData {
       skipToContent: string;
       mainMenu: string;
       languageSwitcher: string;
-      filterProjects: string;
       copyEmailTitle: string;
       githubProfile: string;
       linkedinProfile: string;

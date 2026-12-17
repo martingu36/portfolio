@@ -172,6 +172,14 @@ html.light .theme-icon-light {
   50% { opacity: 0.35; }
 }
 
+/* Móvil: menú en una fila deslizable sin barra de scroll visible */
+.menu-list {
+  scrollbar-width: none;
+}
+.menu-list::-webkit-scrollbar {
+  display: none;
+}
+
 /* Selector de idioma */
 .lang-link {
   display: inline-block;
@@ -303,6 +311,43 @@ kbd {
 .panel-body > * > *:nth-child(5) { animation-delay: 0.32s; }
 .panel-body > * > *:nth-child(n + 6) { animation-delay: 0.38s; }
 
+/* El nombre de la portada no entra en cascada: se desplaza desde/hacia el índice */
+.panel-body > * > .profile-hero {
+  animation: none;
+}
+
+/* ───────── Entrada de primera visita ("pantalla de título") ───────── */
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html[data-intro] .menu-list > li {
+  animation: menu-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.08s);
+}
+
+html[data-intro] .profile-hero {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.1s;
+}
+
+html[data-intro] .hud,
+html[data-intro] .controls-hint {
+  animation: fade-in 0.6s ease both 0.9s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .menu-item,
   .menu-item::before,
@@ -318,7 +363,11 @@ kbd {
     transition: none;
   }
   .panel-title,
-  .panel-body > * > * {
+  .panel-body > * > *,
+  html[data-intro] .menu-list > li,
+  html[data-intro] .profile-hero,
+  html[data-intro] .hud,
+  html[data-intro] .controls-hint {
     animation: none;
   }
 }

@@ -1,6 +1,6 @@
 import { siteConfig, type Lang } from './site';
 
-export type SectionId = 'about' | 'trajectory' | 'skills' | 'languages' | 'projects' | 'certificates';
+export type SectionId = 'about' | 'trajectory' | 'skills' | 'projects' | 'certificates';
 
 export interface SectionDef {
   id: SectionId;
@@ -12,7 +12,6 @@ const allSections: SectionDef[] = [
   { id: 'about', slugs: { es: '', ca: '', en: '' } },
   { id: 'trajectory', slugs: { es: 'trayectoria', ca: 'trajectoria', en: 'career' } },
   { id: 'skills', slugs: { es: 'stack', ca: 'stack', en: 'stack' } },
-  { id: 'languages', slugs: { es: 'idiomas', ca: 'idiomes', en: 'languages' } },
   { id: 'projects', slugs: { es: 'proyectos', ca: 'projectes', en: 'projects' } },
   { id: 'certificates', slugs: { es: 'certificaciones', ca: 'certificacions', en: 'certifications' } },
 ];
