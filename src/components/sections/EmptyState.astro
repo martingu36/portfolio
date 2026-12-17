@@ -1,0 +1,25 @@
+---
+interface Props {
+  message: string;
+  linkLabel?: string;
+  href?: string;
+}
+
+const { message, linkLabel, href } = Astro.props;
+---
+
+<div class="max-w-2xl space-y-4">
+  <p class="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed">{message}</p>
+  {href && linkLabel && (
+    <p>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm sm:text-base font-medium text-[var(--accent)] hover:underline underline-offset-4"
+      >
+        {linkLabel} ↗
+      </a>
+    </p>
+  )}
+</div>

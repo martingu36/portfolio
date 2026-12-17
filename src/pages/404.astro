@@ -1,0 +1,33 @@
+---
+import MenuLayout from '../layouts/MenuLayout.astro';
+import { siteConfig } from '../config/site';
+import { sectionHref } from '../config/sections';
+import { dictionaries } from '../data';
+
+// Página estática única: se muestra en el idioma por defecto
+const lang = siteConfig.defaultLang;
+const data = dictionaries[lang];
+---
+
+<MenuLayout data={data} title={data.ui.notFound.title}>
+  <div class="max-w-2xl space-y-8">
+    <p class="font-mono text-6xl sm:text-7xl font-medium text-[var(--accent)]" aria-hidden="true">404</p>
+    <p class="text-lg sm:text-xl text-[var(--text-secondary)] leading-relaxed">{data.ui.notFound.message}</p>
+    <p>
+      <a
+        href={sectionHref('about', lang)}
+        id="not-found-home"
+        class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[var(--accent)] text-[var(--bg-canvas)] hover:brightness-110 transition"
+      >
+        ← {data.ui.notFound.back}
+      </a>
+    </p>
+  </div>
+</MenuLayout>
+
+<script>
+  // Como en un menú de juego: la acción principal ya está seleccionada, basta con pulsar Enter
+  document.addEventListener('astro:page-load', () => {
+    document.getElementById('not-found-home')?.focus({ preventScroll: true });
+  });
+</script>

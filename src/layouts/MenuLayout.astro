@@ -3,15 +3,26 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import type { PortfolioData } from '../types/portfolio';
 import { getEnabledSections, sectionHref, type SectionId } from '../config/sections';
+import { languages, siteConfig } from '../config/site';
 
 interface Props {
   data: PortfolioData;
-  current: SectionId;
+  current?: SectionId; // Sin sección (ej: 404) ninguna opción del menú queda marcada
+  title?: string; // Título del panel si no es una sección
 }
 
-const { data, current } = Astro.props;
-const sections = getEnabledSections(data);
-const currentLabel = data.ui.sections[current];
+const { data, current, title } = Astro.props;
+const lang = data.meta.lang;
+const sections = getEnabledSections();
+
+// Selector de idioma: la misma sección en cada idioma (o la portada si no hay sección)
+const langLinks = languages.map((l) => ({
+  lang: l,
+  name: siteConfig.langNames[l],
+  href: sectionHref(current ?? 'about', l),
+  active: l === lang,
+}));
+const currentLabel = title ?? (current ? data.ui.sections[current] : '');
 const pageTitle =
   current === 'about'
     ? `${data.profile.name} | ${data.meta.titleSuffix}`
@@ -40,6 +51,8 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
       rel="stylesheet"
     />
 
+    {langLinks.map((l) => <link rel="alternate" hreflang={l.lang} href={l.href} />)}
+
     <ClientRouter />
   </head>
   <body class="antialiased">
@@ -55,9 +68,9 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
       <aside
         transition:name="sidebar"
         transition:animate="none"
-        class="lg:col-span-4 xl:col-span-3 flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--border-subtle)] px-6 sm:px-10 lg:px-12 pt-8 lg:pt-14 pb-6 lg:pb-10"
+        class="lg:col-span-4 xl:col-span-3 flex flex-col px-6 sm:px-10 lg:px-12 pt-8 lg:pt-14 pb-6 lg:pb-10"
       >
-        <a href="/" class="block group">
+        <a href={sectionHref('about', lang)} class="block group">
           <span class="block text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)] leading-tight">
             {data.profile.name}
           </span>
@@ -71,7 +84,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
             {sections.map((section) => (
               <li>
                 <a
-                  href={sectionHref(section)}
+                  href={sectionHref(section.id, lang)}
                   data-menu-item
                   aria-current={section.id === current ? 'page' : undefined}
                   class="menu-item"
@@ -83,8 +96,29 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
           </ul>
         </nav>
 
+        <!-- Selector de idioma -->
+        <nav aria-label={data.ui.a11y.languageSwitcher} class="mt-6 lg:mt-0 lg:mb-6">
+          <ul class="flex items-center gap-1 text-xs font-mono">
+            {langLinks.map((l) => (
+              <li>
+                <a
+                  href={l.href}
+                  hreflang={l.lang}
+                  lang={l.lang}
+                  title={l.name}
+                  aria-label={l.name}
+                  aria-current={l.active ? 'true' : undefined}
+                  class="lang-link"
+                >
+                  {l.lang.toUpperCase()}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <!-- Leyenda de controles (solo con teclado/ratón en pantallas grandes) -->
-        <div class="controls-hint hidden lg:flex flex-wrap items-center gap-x-5 gap-y-2 pt-6 border-t border-[var(--border-subtle)] text-xs text-[var(--text-muted)]">
+        <div class="controls-hint hidden lg:flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
           <span class="inline-flex items-center gap-2"><kbd>↑</kbd><kbd>↓</kbd>{data.ui.controls.navigate}</span>
           <span class="inline-flex items-center gap-2"><kbd>Enter</kbd>{data.ui.controls.select}</span>
           <span class="inline-flex items-center gap-2"><kbd>Esc</kbd>{data.ui.controls.back}</span>
@@ -98,7 +132,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
         transition:animate={panelTransition}
         class="lg:col-span-8 xl:col-span-9 lg:overflow-y-auto px-6 sm:px-10 lg:px-16 py-10 lg:py-14 focus:outline-none"
       >
-        <h1 class="panel-title text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] pb-6 mb-10 border-b border-[var(--border-subtle)]">
+        <h1 class="panel-title text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] mb-10">
           {currentLabel}
         </h1>
         <div class="panel-body">

@@ -5,10 +5,10 @@ interface Props {
   profile: PortfolioData['profile'];
   ui: PortfolioData['ui'];
   showPhoto?: boolean;
-  showPhone?: boolean;
+  cvHref?: string | null;
 }
 
-const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
+const { profile, ui, showPhoto = false, cvHref = null } = Astro.props;
 ---
 
 <!-- Perfil: el nombre y el rol viven en el índice lateral -->
@@ -34,6 +34,17 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
     </p>
 
     <div class="flex flex-wrap items-center gap-2.5 pt-2">
+      {cvHref && (
+        <a
+          href={cvHref}
+          download={`CV - ${profile.name}.pdf`}
+          class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-[var(--accent)] text-[var(--bg-canvas)] hover:brightness-110 transition"
+        >
+          <img src="/icons/ui/download.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain" />
+          <span>{ui.labels.downloadCv}</span>
+        </a>
+      )}
+
       <button
         type="button"
         id="copy-email-btn"
@@ -41,7 +52,7 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
         data-copy-text={profile.email}
         data-copied-text={ui.copied}
         title={ui.a11y.copyEmailTitle}
-        class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors cursor-pointer"
+        class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors"
       >
         <img src="/icons/ui/gmail.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain" />
         <span id="copy-email-label">{profile.email}</span>
@@ -56,8 +67,8 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
           title="GitHub"
           class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
         >
-          <img src="/icons/ui/github_dark.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain theme-icon-dark" />
-          <img src="/icons/ui/github_light.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain theme-icon-light hidden" />
+          <img src="/icons/ui/github-dark.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain theme-icon-dark" />
+          <img src="/icons/ui/github-light.svg" alt="" aria-hidden="true" class="w-4 h-4 shrink-0 object-contain theme-icon-light hidden" />
           <span>GitHub</span>
         </a>
       )}
@@ -75,19 +86,6 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
           <span>LinkedIn</span>
         </a>
       )}
-
-      {showPhone && profile.phone && (
-        <a
-          href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-          aria-label={ui.a11y.phone}
-          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent)] text-[var(--text-primary)] transition-colors"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-4 h-4 text-[var(--accent)] shrink-0" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-          </svg>
-          <span>{profile.phone}</span>
-        </a>
-      )}
     </div>
 </div>
 
@@ -101,7 +99,7 @@ const { profile, ui, showPhoto = false, showPhone = false } = Astro.props;
     copyBtn.addEventListener('click', async () => {
       const email = copyBtn.getAttribute('data-email') || '';
       const originalText = copyBtn.getAttribute('data-copy-text') || email;
-      const copiedText = copyBtn.getAttribute('data-copied-text') || '¡Copiado!';
+      const copiedText = copyBtn.getAttribute('data-copied-text') || originalText;
 
       try {
         await navigator.clipboard.writeText(email);

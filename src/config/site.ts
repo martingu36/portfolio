@@ -1,11 +1,17 @@
+export const languages = ['es', 'ca', 'en'] as const;
+export type Lang = (typeof languages)[number];
+
 export const siteConfig = {
-  // Cambia a true cuando quieras mostrar estas secciones en el portafolio
   features: {
-    showProjects: false,
-    showCertificates: false,
-    showPhone: false, // Oculto por defecto por privacidad en web pública
-    showPhoto: false, // Puedes poner true si añades tu foto en /public/avatar.jpg
+    showProjects: true,
+    showCertificates: true,
+    showPhoto: false, // Requiere /public/avatar.jpg
   },
-  defaultLang: 'es' as const,
-  availableLangs: ['es'] as const, // Más adelante podrás añadir 'ca', 'en'
+  defaultLang: 'es' as Lang,
+  // Nombre de cada idioma en su propia lengua (selector de idioma)
+  langNames: {
+    es: 'Español',
+    ca: 'Català',
+    en: 'English',
+  } satisfies Record<Lang, string>,
 };

@@ -1,3 +1,5 @@
+import type { Lang } from '../config/site';
+
 export interface SkillCategory {
   category: string;
   items: string[];
@@ -30,15 +32,15 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  tags: string[]; // Ej: ['Web', 'Backend', 'Sistemas']
-  tech: string[]; // Ej: ['Laravel', 'MySQL', 'Tailwind']
+  tags: string[]; // Categorías para el filtro, ej: ['Web', 'Sistemas']
+  tech: string[]; // Nombres que reconoce TechIcon, ej: ['Laravel', 'MySQL']
   repoUrl?: string;
   demoUrl?: string;
 }
 
 export interface PortfolioData {
   meta: {
-    lang: string; // Código BCP 47 para <html lang>, ej: 'es', 'ca', 'en'
+    lang: Lang;
     titleSuffix: string;
   };
   profile: {
@@ -46,9 +48,7 @@ export interface PortfolioData {
     role: string;
     bio: string;
     location: string;
-    availability: string;
     email: string;
-    phone?: string;
     github?: string;
     linkedin?: string;
   };
@@ -62,10 +62,8 @@ export interface PortfolioData {
       languages: string;
       projects: string;
       certificates: string;
-      contact: string;
     };
     filterAll: string;
-    copyEmail: string;
     copied: string;
     labels: {
       languages: string;
@@ -74,6 +72,15 @@ export interface PortfolioData {
       viewCredential: string;
       repository: string;
       liveDemo: string;
+      emptyProjects: string;
+      emptyProjectsLink: string;
+      emptyCertificates: string;
+      downloadCv: string;
+    };
+    notFound: {
+      title: string;
+      message: string;
+      back: string;
     };
     controls: {
       navigate: string;
@@ -83,11 +90,11 @@ export interface PortfolioData {
     a11y: {
       skipToContent: string;
       mainMenu: string;
+      languageSwitcher: string;
       filterProjects: string;
       copyEmailTitle: string;
       githubProfile: string;
       linkedinProfile: string;
-      phone: string;
       photoAlt: string; // Se antepone al nombre: "Foto de Martín..."
     };
   };

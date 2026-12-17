@@ -1,4 +1,5 @@
 import type { PortfolioData } from '../types/portfolio';
+import { commonProfile } from './common';
 
 export const esData: PortfolioData = {
   meta: {
@@ -6,15 +7,10 @@ export const esData: PortfolioData = {
     titleSuffix: 'Portfolio',
   },
   profile: {
-    name: 'Martín Arriagada Curihual',
+    ...commonProfile,
     role: 'Desarrollador Web & Administrador de Sistemas',
     bio: 'Perfil híbrido entre desarrollo full-stack y administración de sistemas con enfoque en ciberseguridad. Construyo aplicaciones web accesibles y mantengo infraestructuras fiables.',
     location: 'Riudoms / Reus, Tarragona',
-    availability: 'Disponible para nuevos retos',
-    email: 'm.arriagada.curihual@gmail.com',
-    phone: '+34 679 62 66 50',
-    github: 'https://github.com/martingu36', // Sustituye por tu usuario real
-    linkedin: 'https://linkedin.com/in/martinarriagada', // Sustituye por tu perfil real
   },
   ui: {
     sections: {
@@ -26,10 +22,8 @@ export const esData: PortfolioData = {
       languages: 'Idiomas & Aptitudes',
       projects: 'Proyectos',
       certificates: 'Certificaciones',
-      contact: 'Contacto',
     },
     filterAll: 'Todos',
-    copyEmail: 'Copiar email',
     copied: '¡Copiado!',
     labels: {
       languages: 'Idiomas',
@@ -38,6 +32,15 @@ export const esData: PortfolioData = {
       viewCredential: 'Ver credencial',
       repository: 'Repositorio',
       liveDemo: 'Demo en vivo',
+      emptyProjects: 'Todavía no hay proyectos publicados aquí. Mientras tanto, puedes ver mi código en GitHub.',
+      emptyProjectsLink: 'Ver GitHub',
+      emptyCertificates: 'En preparación.',
+      downloadCv: 'Descargar CV',
+    },
+    notFound: {
+      title: 'Sección no encontrada',
+      message: 'La página que buscas no existe o ha cambiado de sitio.',
+      back: 'Volver al inicio',
     },
     controls: {
       navigate: 'Navegar',
@@ -47,11 +50,11 @@ export const esData: PortfolioData = {
     a11y: {
       skipToContent: 'Saltar al contenido principal',
       mainMenu: 'Menú principal',
+      languageSwitcher: 'Idioma',
       filterProjects: 'Filtrar proyectos',
       copyEmailTitle: 'Copiar dirección de correo',
       githubProfile: 'Perfil de GitHub',
       linkedinProfile: 'Perfil de LinkedIn',
-      phone: 'Teléfono de contacto',
       photoAlt: 'Foto de',
     },
   },
@@ -62,11 +65,11 @@ export const esData: PortfolioData = {
     },
     {
       category: 'Frontend',
-      items: ['HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'WCAG'],
+      items: ['HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap'],
     },
     {
       category: 'Backend & CMS',
-      items: ['Laravel', 'APIs REST', 'WordPress', 'PrestaShop', 'Moodle'],
+      items: ['Laravel', 'WordPress', 'PrestaShop', 'Moodle'],
     },
     {
       category: 'Bases de Datos',
@@ -74,7 +77,7 @@ export const esData: PortfolioData = {
     },
     {
       category: 'Sistemas & Seguridad',
-      items: ['Linux', 'Windows', 'Docker', 'VirtualBox', 'Firewalls', 'Redes (DNS/DHCP)'],
+      items: ['Linux', 'Windows', 'Docker', 'VirtualBox'],
     },
     {
       category: 'Herramientas',
@@ -128,16 +131,21 @@ export const esData: PortfolioData = {
     'Atención al detalle',
     'Trabajo en equipo',
   ],
-  // Dejamos uno de muestra para probar el filtro cuando actives showProjects: true
   projects: [
     {
-      id: 'proyecto-ejemplo-1',
-      title: 'Portafolio Técnico Modular',
-      description: 'Arquitectura web estática construida con diseño Bento Grid, tipado estricto y filtrado dinámico.',
+      id: 'portfolio',
+      title: 'Portafolio Técnico',
+      description: 'Portafolio con estilo de menú de videojuego, navegable con teclado, multilingüe (ES/CA/EN) y con transiciones entre secciones.',
       tags: ['Web', 'Frontend'],
       tech: ['Astro', 'TypeScript', 'Tailwind CSS'],
-      repoUrl: 'https://github.com/',
     },
   ],
-  certificates: [],
+  // EJEMPLO: sustituir por un certificado real antes de publicar
+  certificates: [
+    {
+      title: 'Certificado de ejemplo',
+      issuer: 'Entidad emisora',
+      date: '2026',
+    },
+  ],
 };

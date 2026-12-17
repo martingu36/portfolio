@@ -17,7 +17,7 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
       type="button"
       data-filter="all"
       aria-pressed="true"
-      class="filter-btn active-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+      class="filter-btn active-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors"
     >
       {ui.filterAll}
     </button>
@@ -26,7 +26,7 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
         type="button"
         data-filter={tag}
         aria-pressed="false"
-        class="filter-btn inactive-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+        class="filter-btn inactive-filter px-4 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors"
       >
         {tag}
       </button>
@@ -37,7 +37,7 @@ const uniqueTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
     {projects.map((project) => (
       <article
         data-tags={project.tags.join(',')}
-        class="project-card flex flex-col justify-between gap-5 pt-5 border-t border-[var(--border-subtle)] hover:border-[var(--accent)] transition-colors"
+        class="project-card flex flex-col justify-between gap-5"
       >
         <div class="space-y-3">
           <div class="flex flex-wrap gap-1.5">

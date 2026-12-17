@@ -1,28 +1,84 @@
 ---
 import type { SkillCategory } from '../../types/portfolio';
 import TechIcon from '../TechIcon.astro';
+import { getTechIcon } from '../../lib/techIcons';
 
 interface Props {
   skills: SkillCategory[];
 }
 
 const { skills } = Astro.props;
+
+const LOGO_SIZE = 48;
+const CELL = LOGO_SIZE + 28; // logo + separación
+
+// Solo se muestran tecnologías con logo propio en public/icons/tech/
+let tabStopAssigned = false;
+const groups = skills
+  .map((group) => {
+    const items = group.items
+      .filter((item) => getTechIcon(item))
+      .map((name) => {
+        const tabindex = tabStopAssigned ? -1 : 0; // Una sola parada de Tab para todo el stack
+        tabStopAssigned = true;
+        return { name, tabindex };
+      });
+    // Ancho automático: cada bloque crece en proporción a su número de logos
+    const weight = Math.max(items.length, 2);
+    return { category: group.category, items, flex: `${weight} 1 ${weight * CELL + 24}px` };
+  })
+  .filter((group) => group.items.length > 0);
 ---
 
-<div class="divide-y divide-[var(--border-subtle)]">
-  {skills.map((group) => (
-    <section class="py-5 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-      <h3 class="md:col-span-3 text-sm sm:text-base font-semibold text-[var(--text-primary)]">
+<div class="flex flex-wrap gap-x-12 gap-y-12">
+  {groups.map((group) => (
+    <section style={`flex: ${group.flex};`}>
+      <h2 class="text-sm font-mono uppercase tracking-wider text-[var(--text-muted)] mb-7">
         {group.category}
-      </h3>
-      <ul class="md:col-span-9 flex flex-wrap gap-2.5">
-        {group.items.map((skill) => (
-          <li class="inline-flex items-center gap-2.5 px-3.5 py-2 text-xs sm:text-sm rounded-lg bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors">
-            <TechIcon name={skill} />
-            <span>{skill}</span>
+      </h2>
+
+      <ul class="flex flex-wrap gap-x-7 gap-y-10 pb-4">
+        {group.items.map((item) => (
+          <li data-skill-item tabindex={item.tabindex} class="skill-logo">
+            <TechIcon name={item.name} size={LOGO_SIZE} />
+            <span class="skill-name">{item.name}</span>
           </li>
         ))}
       </ul>
     </section>
   ))}
 </div>
+
+<script>
+  // Navegación con flechas entre logos (tabindex itinerante). Se registra una sola vez.
+  const getItems = () => Array.from(document.querySelectorAll<HTMLElement>('[data-skill-item]'));
+
+  function moveTo(target: HTMLElement) {
+    getItems().forEach((el) => el.setAttribute('tabindex', el === target ? '0' : '-1'));
+    target.focus();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const current = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-skill-item]');
+    if (!current) return;
+
+    const items = getItems();
+    const index = items.indexOf(current);
+    let next = -1;
+
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % items.length;
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (index - 1 + items.length) % items.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = items.length - 1;
+    else return;
+
+    e.preventDefault();
+    moveTo(items[next]);
+  });
+
+  // Al hacer clic o tocar un logo, pasa a ser la parada de Tab
+  document.addEventListener('focusin', (e) => {
+    const item = (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-skill-item]');
+    if (item) getItems().forEach((el) => el.setAttribute('tabindex', el === item ? '0' : '-1'));
+  });
+</script>

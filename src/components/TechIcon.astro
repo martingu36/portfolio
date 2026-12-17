@@ -1,78 +1,49 @@
 ---
+import { getTechIcon, DEFAULT_ICON } from '../lib/techIcons';
+
 interface Props {
   name: string;
+  size?: number; // px
 }
 
-const { name } = Astro.props;
-const key = name.toLowerCase().trim();
-
-// Iconos con versión doble (_dark para fondo oscuro, _light para fondo claro)
-const themedIcons: Record<string, { dark: string; light: string }> = {
-  github: { dark: '/icons/tech/github_dark.svg', light: '/icons/tech/github_light.svg' },
-  mysql: { dark: '/icons/tech/mysql_dark.svg', light: '/icons/tech/mysql_light.svg' },
-  php: { dark: '/icons/tech/php_dark.svg', light: '/icons/tech/php_light.svg' },
-};
-
-// Mapeo directo a tus archivos descargados en public/icons/tech/
-const singleIcons: Record<string, string> = {
-  bootstrap: '/icons/tech/bootstrap.svg',
-  css3: '/icons/tech/css_old.svg',
-  docker: '/icons/tech/docker.svg',
-  eclipse: '/icons/tech/eclipse.svg',
-  git: '/icons/tech/git.svg',
-  html5: '/icons/tech/html5.svg',
-  'intellij idea': '/icons/tech/intellijidea.svg',
-  java: '/icons/tech/java.svg',
-  javascript: '/icons/tech/javascript.svg',
-  laravel: '/icons/tech/laravel.svg',
-  linux: '/icons/tech/linux.svg',
-  moodle: '/icons/tech/moodle-original.svg',
-  oracle: '/icons/tech/oracle-original.svg',
-  prestashop: '/icons/tech/prestashop-original.svg',
-  python: '/icons/tech/python.svg',
-  sqlite: '/icons/tech/sqlite.svg',
-  'tailwind css': '/icons/tech/tailwindcss.svg',
-  'visual studio': '/icons/tech/visual-studio.svg',
-  'vs code': '/icons/tech/vscode.svg',
-  windows: '/icons/tech/windows.svg',
-  wordpress: '/icons/tech/wordpress.svg',
-  virtualbox: '/icons/tech/virtualbox.svg',
-};
-
-const themed = themedIcons[key];
-const singleSrc = singleIcons[key] || '/icons/tech/default.svg';
+const { name, size = 16 } = Astro.props;
+const icon = getTechIcon(name) ?? { themed: false as const, src: DEFAULT_ICON };
+const style = `width:${size}px;height:${size}px;`;
 ---
 
-{themed ? (
+{icon.themed ? (
   <>
     <img
-      src={themed.dark}
+      src={icon.dark}
       alt=""
       aria-hidden="true"
-      width="16"
-      height="16"
+      width={size}
+      height={size}
       loading="lazy"
-      class="w-4 h-4 shrink-0 object-contain theme-icon-dark"
+      style={style}
+      class="shrink-0 object-contain theme-icon-dark"
     />
     <img
-      src={themed.light}
+      src={icon.light}
       alt=""
       aria-hidden="true"
-      width="16"
-      height="16"
+      width={size}
+      height={size}
       loading="lazy"
-      class="w-4 h-4 shrink-0 object-contain theme-icon-light hidden"
+      style={style}
+      class="shrink-0 object-contain theme-icon-light hidden"
     />
   </>
 ) : (
   <img
-    src={singleSrc}
+    src={icon.src}
     alt=""
     aria-hidden="true"
-    width="16"
-    height="16"
+    width={size}
+    height={size}
     loading="lazy"
-    onerror="this.onerror=null; this.src='/icons/tech/default.svg';"
-    class="w-4 h-4 shrink-0 object-contain"
+    style={style}
+    onerror={`this.onerror=null; this.src='${DEFAULT_ICON}';`}
+    class="shrink-0 object-contain"
   />
 )}

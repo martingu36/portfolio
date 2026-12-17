@@ -1,0 +1,69 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MenuLayout from '../layouts/MenuLayout.astro';
+import ProfileCard from '../components/sections/ProfileCard.astro';
+import ExperienceCard from '../components/sections/ExperienceCard.astro';
+import EducationCard from '../components/sections/EducationCard.astro';
+import SkillsCard from '../components/sections/SkillsCard.astro';
+import MetaCard from '../components/sections/MetaCard.astro';
+import ProjectsSection from '../components/sections/ProjectsSection.astro';
+import CertificatesSection from '../components/sections/CertificatesSection.astro';
+import EmptyState from '../components/sections/EmptyState.astro';
+import { getCvHref } from '../lib/cv';
+import { languages, siteConfig, type Lang } from '../config/site';
+import { getEnabledSections, sectionPath, type SectionId } from '../config/sections';
+import { dictionaries } from '../data';
+
+// Genera todas las rutas: cada idioma × cada sección activa.
+// Español sin prefijo (/trayectoria), resto con prefijo (/ca/trajectoria, /en/career).
+export const getStaticPaths = (() =>
+  languages.flatMap((lang) =>
+    getEnabledSections().map((s) => ({
+      params: { path: sectionPath(s.id, lang) || undefined },
+      props: { lang, id: s.id },
+    })),
+  )) satisfies GetStaticPaths;
+
+const { lang, id } = Astro.props as { lang: Lang; id: SectionId };
+const data = dictionaries[lang];
+const { features } = siteConfig;
+---
+
+<MenuLayout data={data} current={id}>
+  {id === 'about' && <ProfileCard profile={data.profile} ui={data.ui} showPhoto={features.showPhoto} cvHref={getCvHref(lang)} />}
+
+  {id === 'trajectory' && (
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-16">
+      <div>
+        <ExperienceCard title={data.ui.sections.experience} experience={data.experience} />
+      </div>
+      <div>
+        <EducationCard title={data.ui.sections.education} education={data.education} currentLabel={data.ui.labels.current} />
+      </div>
+    </div>
+  )}
+
+  {id === 'skills' && <SkillsCard skills={data.skills} />}
+
+  {id === 'languages' && <MetaCard languages={data.languages} softSkills={data.softSkills} labels={data.ui.labels} />}
+
+  {id === 'projects' && (
+    data.projects.length > 0 ? (
+      <ProjectsSection ui={data.ui} projects={data.projects} />
+    ) : (
+      <EmptyState
+        message={data.ui.labels.emptyProjects}
+        linkLabel={data.ui.labels.emptyProjectsLink}
+        href={data.profile.github}
+      />
+    )
+  )}
+
+  {id === 'certificates' && (
+    data.certificates.length > 0 ? (
+      <CertificatesSection certificates={data.certificates} viewCredentialLabel={data.ui.labels.viewCredential} />
+    ) : (
+      <EmptyState message={data.ui.labels.emptyCertificates} />
+    )
+  )}
+</MenuLayout>

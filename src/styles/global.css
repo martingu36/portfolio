@@ -8,7 +8,7 @@
   --border-strong: #3d3a36;
   --text-primary: #f2f0eb;
   --text-secondary: #a8a49c;
-  --text-muted: #75716a;
+  --text-muted: #8a867e; /* 5.2:1 sobre canvas, 4.8:1 sobre surface (WCAG AA) */
   --accent: #e08e35;
   --accent-soft: rgba(224, 142, 53, 0.12);
 }
@@ -21,7 +21,7 @@ html.light {
   --border-strong: #c7c2b8;
   --text-primary: #181715;
   --text-secondary: #4d4a44;
-  --text-muted: #7a766e;
+  --text-muted: #6b675f; /* 5.2:1 sobre canvas claro */
   --accent: #c2591b;
   --accent-soft: rgba(194, 89, 27, 0.1);
 }
@@ -160,6 +160,22 @@ html.light .theme-icon-light {
   50% { opacity: 0.35; }
 }
 
+/* Selector de idioma */
+.lang-link {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.lang-link:hover {
+  color: var(--text-primary);
+}
+.lang-link[aria-current='true'] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 /* Teclas de la leyenda de controles */
 kbd {
   display: inline-flex;
@@ -181,6 +197,53 @@ kbd {
   .controls-hint {
     display: none !important;
   }
+}
+
+/* ───────── Stack técnico: logos ───────── */
+
+.skill-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  outline-offset: 8px;
+}
+
+.skill-logo > img {
+  transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.skill-logo:hover > img,
+.skill-logo:focus > img {
+  transform: translateY(-3px) scale(1.1);
+  filter: drop-shadow(0 6px 14px var(--accent-soft));
+}
+
+/* Nombre oculto hasta hover/foco (sigue en el árbol de accesibilidad) */
+.skill-name {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 10;
+  transform: translate(-50%, -4px);
+  padding: 0.2rem 0.55rem;
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.skill-logo:hover .skill-name,
+.skill-logo:focus .skill-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* ───────── Renderizado del panel ───────── */
@@ -237,6 +300,10 @@ kbd {
   .menu-item:hover::before,
   .menu-item:focus-visible::before {
     animation: none;
+  }
+  .skill-logo > img,
+  .skill-name {
+    transition: none;
   }
   .panel-title,
   .panel-body > * > * {
