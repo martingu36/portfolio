@@ -18,6 +18,7 @@
   --text-muted: #8a867e; /* 5.2:1 sobre canvas, 4.8:1 sobre surface (WCAG AA) */
   --accent: #e08e35;
   --accent-soft: rgba(224, 142, 53, 0.12);
+  --stage-light: rgba(224, 142, 53, 0.16); /* Iluminación de fondo por sección */
 }
 
 html.light {
@@ -31,6 +32,7 @@ html.light {
   --text-muted: #6b675f; /* 5.2:1 sobre canvas claro */
   --accent: #c2591b;
   --accent-soft: rgba(194, 89, 27, 0.1);
+  --stage-light: rgba(194, 89, 27, 0.12);
 }
 
 @layer base {
@@ -44,13 +46,6 @@ html.light {
   /* Títulos con la fuente display */
   h1, h3 {
     font-family: var(--font-display);
-  }
-
-  body {
-    /* Resplandor ámbar muy tenue, como la iluminación de fondo de un menú */
-    background:
-      radial-gradient(ellipse 70% 60% at 0% 100%, var(--accent-soft), transparent 70%) fixed,
-      var(--bg-canvas);
   }
 
   code, pre, kbd {
@@ -70,6 +65,53 @@ html.light .theme-icon-dark {
 
 html.light .theme-icon-light {
   display: inline-block;
+}
+
+/* ───────── Ambientación del fondo ─────────
+   Tres capas fijas detrás del contenido (z-index: -1), de abajo arriba:
+   iluminación de la sección activa → viñeta → grano de película.
+   Al cambiar de sección, la View Transition funde una iluminación con la siguiente. */
+
+body::before,
+body::after,
+html::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Iluminación: un foco distinto según la sección (atributo data-section del <html>) */
+body::before {
+  background: radial-gradient(var(--light-shape, ellipse 45% 45% at 60% 50%), var(--stage-light), transparent 70%);
+}
+
+/* Perfil: foco cálido detrás del nombre */
+html[data-section='about'] { --light-shape: ellipse 55% 55% at 55% 28%; }
+/* Trayectoria: luz cenital sobre las dos columnas */
+html[data-section='trajectory'] { --light-shape: ellipse 65% 45% at 65% 0%; }
+/* Stack: luz difusa que sube desde abajo */
+html[data-section='skills'] { --light-shape: ellipse 85% 50% at 60% 105%; }
+/* Proyectos: luz lateral desde la derecha */
+html[data-section='projects'] { --light-shape: ellipse 45% 65% at 102% 45%; }
+/* Certificaciones: foco desde la esquina superior derecha */
+html[data-section='certificates'] { --light-shape: ellipse 50% 50% at 96% 4%; }
+
+/* Viñeta: bordes de la pantalla algo más oscuros */
+body::after {
+  background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* Grano de película estático, muy sutil */
+html::after {
+  background: url('/textures/grain.svg') repeat;
+  background-size: 200px 200px;
+  opacity: 0.05;
+}
+
+html.light body::after {
+  background: radial-gradient(ellipse 120% 100% at 50% 45%, transparent 60%, rgba(0, 0, 0, 0.08) 100%);
 }
 
 /* ───────── Menú principal ───────── */
@@ -266,6 +308,79 @@ kbd {
   transform: translate(-50%, 0);
 }
 
+/* ───────── Portada: idiomas y habilidades blandas ───────── */
+
+/* Barra segmentada (20 segmentos de 5%) que se rellena como una barra de carga */
+.lang-bar {
+  position: relative;
+  height: 10px;
+  background: var(--border-subtle);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent calc(5% - 3px) 5%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent calc(5% - 3px) 5%);
+}
+
+.lang-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 65%, transparent), var(--accent));
+  animation: bar-fill 0.9s steps(var(--steps), end) both;
+  animation-delay: calc(0.45s + var(--i, 0) * 0.15s);
+}
+
+@keyframes bar-fill {
+  from { width: 0; }
+}
+
+/* Nivel MCER junto al nombre del idioma */
+.lang-level {
+  padding: 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.25rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+}
+
+/* Habilidades blandas: lista limpia sin cajas, con rombo ámbar que se rellena al pasar por encima */
+.soft-skill {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  animation: rise-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.07s);
+}
+
+.soft-skill::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transition: background-color 0.15s ease;
+}
+
+.soft-skill:hover::before {
+  background: var(--accent);
+}
+
+/* Línea de tiempo de la formación: cada tramo se "dibuja" hacia abajo al renderizar el panel */
+.timeline-line {
+  transform-origin: top;
+  animation: line-draw 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(0.4s + var(--i, 0) * 0.15s);
+}
+
+@keyframes line-draw {
+  from { transform: scaleY(0); }
+}
+
 /* ───────── Renderizado del panel ───────── */
 
 @keyframes panel-in {
@@ -359,8 +474,14 @@ html[data-intro] .controls-hint {
     animation: none;
   }
   .skill-logo > img,
-  .skill-name {
+  .skill-name,
+  .soft-skill::before {
     transition: none;
+  }
+  .lang-bar-fill,
+  .timeline-line,
+  .soft-skill {
+    animation: none;
   }
   .panel-title,
   .panel-body > * > *,

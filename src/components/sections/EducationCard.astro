@@ -16,10 +16,14 @@ const { title, education, currentLabel } = Astro.props;
   </h2>
 
   <ol class="relative ml-2 space-y-7">
-    {education.map((edu) => (
-      <li class="pl-6 relative">
+    {education.map((edu, i) => (
+      <li class="pl-6 relative" style={`--i: ${i}`}>
+        <!-- Tramo de la línea de tiempo: del centro de este punto al del siguiente (salva el hueco de space-y-7) -->
+        {i < education.length - 1 && (
+          <span class="timeline-line absolute -left-px top-[11px] -bottom-[39px] w-0.5 bg-[var(--border-strong)]" aria-hidden="true"></span>
+        )}
         <span
-          class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg-canvas)]"
+          class="absolute z-10 -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg-canvas)]"
           style={`background-color: ${edu.status === 'current' ? 'var(--accent)' : 'var(--text-muted)'};`}
           aria-hidden="true"
         ></span>

@@ -1,5 +1,5 @@
 import type { PortfolioData } from '../types/portfolio';
-import { commonProfile } from './common';
+import { commonProfile, languageLevels } from './common';
 
 export const esData: PortfolioData = {
   meta: {
@@ -9,7 +9,7 @@ export const esData: PortfolioData = {
   profile: {
     ...commonProfile,
     role: 'Desarrollador Web & Administrador de Sistemas',
-    bio: 'Perfil híbrido entre desarrollo full-stack y administración de sistemas con enfoque en ciberseguridad. Construyo aplicaciones web accesibles y mantengo infraestructuras fiables.',
+    bio: 'Perfil híbrido entre desarrollo full-stack y administración de sistemas con enfoque en ciberseguridad. Construyo aplicaciones web accesibles y mantengo infraestructuras fiables, con una motivación clara: ayudar a las personas que las usan.',
     location: 'Riudoms / Reus, Tarragona',
   },
   ui: {
@@ -25,7 +25,8 @@ export const esData: PortfolioData = {
     copied: '¡Copiado!',
     labels: {
       languages: 'Idiomas',
-      softSkills: 'Aptitudes profesionales',
+      softSkills: 'Habilidades blandas',
+      native: 'Nativo',
       current: 'En curso',
       viewCredential: 'Ver credencial',
       repository: 'Repositorio',
@@ -92,6 +93,7 @@ export const esData: PortfolioData = {
         'Soporte técnico presencial y remoto en sistemas operativos, software y redes.',
         'Despliegue y configuración de equipos corporativos (programa Kit Digital).',
         'Montaje, diagnóstico y mantenimiento de hardware a medida.',
+        'Venta y asesoramiento personalizado sobre componentes y equipos informáticos.',
       ],
     },
   ],
@@ -117,17 +119,25 @@ export const esData: PortfolioData = {
       period: '2016 – 2021',
       status: 'completed',
     },
+    {
+      degree: 'Programa Educacional para Niños, Niñas y Jóvenes con Talentos Académicos (PROENTA)',
+      institution: 'Universidad de la Frontera',
+      location: 'Chile',
+      period: '2015 – 2021',
+      status: 'completed',
+    },
   ],
   languages: [
-    { name: 'Castellano' },
-    { name: 'Catalán' },
-    { name: 'Inglés' },
+    { name: 'Castellano', ...languageLevels.es },
+    { name: 'Catalán', ...languageLevels.ca },
+    { name: 'Inglés', ...languageLevels.en },
   ],
   softSkills: [
     'Resolución de problemas',
     'Pensamiento crítico',
     'Atención al detalle',
     'Trabajo en equipo',
+    'Comunicación asertiva',
   ],
   projects: [
     {
@@ -137,13 +147,54 @@ export const esData: PortfolioData = {
       tags: ['Web', 'Frontend'],
       tech: ['Astro', 'TypeScript', 'Tailwind CSS'],
     },
-  ],
-  // EJEMPLO: sustituir por un certificado real antes de publicar
-  certificates: [
+    // EJEMPLO: proyectos ficticios para revisar el estilo de la pestaña; sustituir o borrar antes de publicar
     {
-      title: 'Certificado de ejemplo',
-      issuer: 'Entidad emisora',
-      date: '2026',
+      id: 'ejemplo-incidencias',
+      title: 'Gestor de incidencias',
+      description: 'Aplicación web para registrar y seguir incidencias técnicas, con roles de usuario y panel de estado.',
+      tags: ['Web', 'Backend'],
+      tech: ['Laravel', 'MySQL', 'Tailwind CSS'],
+      repoUrl: 'https://example.com',
+      demoUrl: 'https://example.com',
     },
+    {
+      id: 'ejemplo-laboratorio',
+      title: 'Laboratorio de red segura',
+      description: 'Entorno virtual con servidor Linux, cortafuegos y servicios DNS/DHCP para practicar el bastionado de sistemas.',
+      tags: ['Sistemas', 'Seguridad'],
+      tech: ['Linux', 'VirtualBox', 'Docker'],
+      repoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-tienda',
+      title: 'Tienda online de prueba',
+      description: 'Tienda con catálogo, carrito y pasarela de pago en modo de pruebas.',
+      tags: ['Web', 'CMS'],
+      tech: ['PrestaShop', 'PHP', 'MySQL'],
+      demoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-backups',
+      title: 'Copias de seguridad automáticas',
+      description: 'Script que programa copias incrementales, rota las antiguas y avisa por correo si algo falla.',
+      tags: ['Sistemas'],
+      tech: ['Python', 'Linux'],
+      repoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-aula',
+      title: 'Aula virtual',
+      description: 'Instalación y configuración de una plataforma de cursos con matrículas, calificaciones y copias de seguridad.',
+      tags: ['Web', 'CMS'],
+      tech: ['Moodle', 'PHP'],
+    },
+  ],
+  // EJEMPLO: certificados ficticios para revisar el estilo de la pestaña; sustituir o borrar antes de publicar
+  certificates: [
+    { title: 'Fundamentos de ciberseguridad', issuer: 'Entidad emisora A', date: '2025', credentialUrl: 'https://example.com' },
+    { title: 'Administración de servidores Linux', issuer: 'Entidad emisora B', date: '2025' },
+    { title: 'Desarrollo web con JavaScript', issuer: 'Entidad emisora C', date: '2024', credentialUrl: 'https://example.com' },
+    { title: 'Redes y protocolos TCP/IP', issuer: 'Entidad emisora A', date: '2024', credentialUrl: 'https://example.com' },
+    { title: 'Prevención de riesgos laborales', issuer: 'Entidad emisora D', date: '2023' },
   ],
 };

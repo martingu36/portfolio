@@ -4,37 +4,54 @@ import type { ExperienceItem } from '../../types/portfolio';
 interface Props {
   title: string;
   experience: ExperienceItem[];
+  currentLabel: string;
 }
 
-const { title, experience } = Astro.props;
+const { title, experience, currentLabel } = Astro.props;
 ---
 
+<!-- Misma línea de tiempo que la formación: las dos columnas se leen como un solo recorrido -->
 <section aria-labelledby="experience-heading" class="space-y-6">
   <h2 id="experience-heading" class="text-sm font-mono uppercase tracking-wider text-[var(--text-muted)]">
     {title}
   </h2>
 
-  <div class="space-y-8">
-    {experience.map((item) => (
-      <article class="space-y-3">
-        <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <div>
-            <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)]">{item.role}</h3>
-            <p class="text-sm sm:text-base font-medium text-[var(--accent)]">
-              {item.company} <span class="text-[var(--text-muted)] font-normal">· {item.location}</span>
-            </p>
-          </div>
-          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
-            {item.period}
-          </span>
+  <ol class="relative ml-2 space-y-7">
+    {experience.map((item, i) => (
+      <li class="pl-6 relative" style={`--i: ${i}`}>
+        <!-- Tramo de la línea de tiempo: del centro de este punto al del siguiente (salva el hueco de space-y-7) -->
+        {i < experience.length - 1 && (
+          <span class="timeline-line absolute -left-px top-[11px] -bottom-[39px] w-0.5 bg-[var(--border-strong)]" aria-hidden="true"></span>
+        )}
+        <span
+          class="absolute z-10 -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full border-2 border-[var(--bg-canvas)]"
+          style={`background-color: ${item.status === 'current' ? 'var(--accent)' : 'var(--text-muted)'};`}
+          aria-hidden="true"
+        ></span>
+        <div class="flex flex-wrap items-center gap-2.5 mb-1">
+          <span class="text-xs font-mono text-[var(--text-muted)]">{item.period}</span>
+          {item.status === 'current' && (
+            <span
+              class="text-xs font-medium px-2 py-0.5 rounded"
+              style="background-color: var(--accent-soft); color: var(--accent);"
+            >
+              {currentLabel}
+            </span>
+          )}
         </div>
+        <h3 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] leading-snug">
+          {item.role}
+        </h3>
+        <p class="text-sm text-[var(--text-secondary)] mt-0.5">
+          <span class="font-medium text-[var(--accent)]">{item.company}</span> · {item.location}
+        </p>
 
-        <ul class="space-y-2.5 text-sm sm:text-base text-[var(--text-secondary)] list-disc list-inside marker:text-[var(--accent)]">
+        <ul class="mt-3 space-y-2 text-sm sm:text-base text-[var(--text-secondary)] list-disc list-outside ml-4 marker:text-[var(--accent)]">
           {item.highlights.map((point) => (
             <li class="leading-relaxed">{point}</li>
           ))}
         </ul>
-      </article>
+      </li>
     ))}
-  </div>
+  </ol>
 </section>

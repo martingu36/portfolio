@@ -9,20 +9,20 @@ interface Props {
 const { certificates, viewCredentialLabel } = Astro.props;
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
   {certificates.map((cert) => (
     <article class="flex flex-col justify-between gap-3">
       <div>
-        <span class="text-xs font-mono text-[var(--text-muted)]">{cert.date}</span>
-        <h3 class="text-base sm:text-lg font-semibold text-[var(--text-primary)] mt-1">{cert.title}</h3>
-        <p class="text-sm text-[var(--text-secondary)]">{cert.issuer}</p>
+        <span class="text-xs sm:text-sm font-mono text-[var(--text-muted)]">{cert.date}</span>
+        <h3 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)] leading-snug mt-1">{cert.title}</h3>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] mt-0.5">{cert.issuer}</p>
       </div>
       {cert.credentialUrl && (
         <a
           href={cert.credentialUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs sm:text-sm font-medium text-[var(--accent)] hover:underline inline-block"
+          class="w-fit text-sm sm:text-base font-medium text-[var(--accent)] hover:underline inline-block"
         >
           {viewCredentialLabel} ↗
         </a>

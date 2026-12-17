@@ -10,35 +10,35 @@ interface Props {
 const { ui, projects } = Astro.props;
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12">
   {projects.map((project) => (
     <article class="flex flex-col justify-between gap-5">
       <div class="space-y-3">
+        <h3 class="text-xl font-bold text-[var(--text-primary)] leading-snug">{project.title}</h3>
         <div class="flex flex-wrap gap-1.5">
           {project.tags.map((tag) => (
             <span
-              class="text-xs font-medium px-2.5 py-0.5 rounded"
+              class="text-xs sm:text-sm font-medium px-2.5 py-0.5 rounded"
               style="background-color: var(--accent-soft); color: var(--accent);"
             >
               {tag}
             </span>
           ))}
         </div>
-        <h3 class="text-lg font-bold text-[var(--text-primary)]">{project.title}</h3>
-        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{project.description}</p>
+        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">{project.description}</p>
       </div>
 
       <div class="space-y-4">
         <div class="flex flex-wrap gap-2">
           {project.tech.map((t) => (
-            <span class="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] bg-[var(--bg-surface)] px-2.5 py-1 rounded border border-[var(--border-subtle)]">
-              <TechIcon name={t} />
+            <span class="inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] bg-[var(--bg-surface)] px-3 py-1.5 rounded border border-[var(--border-subtle)]">
+              <TechIcon name={t} size={18} />
               <span>{t}</span>
             </span>
           ))}
         </div>
 
-        <div class="flex items-center gap-5 text-xs sm:text-sm font-medium">
+        <div class="flex items-center gap-5 text-sm sm:text-base font-medium">
           {project.repoUrl && (
             <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors">
               {ui.labels.repository} ↗

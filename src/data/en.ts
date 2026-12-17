@@ -1,5 +1,5 @@
 import type { PortfolioData } from '../types/portfolio';
-import { commonProfile } from './common';
+import { commonProfile, languageLevels } from './common';
 
 export const enData: PortfolioData = {
   meta: {
@@ -9,7 +9,7 @@ export const enData: PortfolioData = {
   profile: {
     ...commonProfile,
     role: 'Web Developer & Systems Administrator',
-    bio: 'Hybrid profile spanning full-stack development and systems administration, with a focus on cybersecurity. I build accessible web applications and maintain reliable infrastructure.',
+    bio: 'Hybrid profile spanning full-stack development and systems administration, with a focus on cybersecurity. I build accessible web applications and maintain reliable infrastructure, driven by one clear goal: helping the people who use them.',
     location: 'Riudoms / Reus, Tarragona (Spain)',
   },
   ui: {
@@ -25,7 +25,8 @@ export const enData: PortfolioData = {
     copied: 'Copied!',
     labels: {
       languages: 'Languages',
-      softSkills: 'Professional skills',
+      softSkills: 'Soft skills',
+      native: 'Native',
       current: 'In progress',
       viewCredential: 'View credential',
       repository: 'Repository',
@@ -92,6 +93,7 @@ export const enData: PortfolioData = {
         'On-site and remote technical support for operating systems, software and networks.',
         'Deployment and configuration of corporate devices (Kit Digital programme).',
         'Custom hardware assembly, diagnostics and maintenance.',
+        'Sales and tailored advice on computer components and equipment.',
       ],
     },
   ],
@@ -117,33 +119,82 @@ export const enData: PortfolioData = {
       period: '2016 – 2021',
       status: 'completed',
     },
+    {
+      degree: 'Educational Programme for Children and Young People with Academic Talent (PROENTA)',
+      institution: 'Universidad de la Frontera',
+      location: 'Chile',
+      period: '2015 – 2021',
+      status: 'completed',
+    },
   ],
   languages: [
-    { name: 'Spanish' },
-    { name: 'Catalan' },
-    { name: 'English' },
+    { name: 'Spanish', ...languageLevels.es },
+    { name: 'Catalan', ...languageLevels.ca },
+    { name: 'English', ...languageLevels.en },
   ],
   softSkills: [
     'Problem solving',
     'Critical thinking',
     'Attention to detail',
     'Teamwork',
+    'Assertive communication',
   ],
   projects: [
     {
       id: 'portfolio',
       title: 'Technical Portfolio',
-      description: 'Video-game-menu-style portfolio with keyboard navigation, three languages (ES/CA/EN) and transitions between sections.',
+      description: 'Video-game-menu style portfolio, keyboard navigable, multilingual (ES/CA/EN) and with transitions between sections.',
       tags: ['Web', 'Frontend'],
       tech: ['Astro', 'TypeScript', 'Tailwind CSS'],
     },
-  ],
-  // EXAMPLE: replace with a real certificate before publishing
-  certificates: [
+    // SAMPLE: fictional projects to review the tab's style; replace or remove before publishing
     {
-      title: 'Sample certificate',
-      issuer: 'Issuing organisation',
-      date: '2026',
+      id: 'ejemplo-incidencias',
+      title: 'Issue tracker',
+      description: 'Web app to log and follow up technical issues, with user roles and a status dashboard.',
+      tags: ['Web', 'Backend'],
+      tech: ['Laravel', 'MySQL', 'Tailwind CSS'],
+      repoUrl: 'https://example.com',
+      demoUrl: 'https://example.com',
     },
+    {
+      id: 'ejemplo-laboratorio',
+      title: 'Secure network lab',
+      description: 'Virtual environment with a Linux server, firewall and DNS/DHCP services to practise system hardening.',
+      tags: ['Systems', 'Security'],
+      tech: ['Linux', 'VirtualBox', 'Docker'],
+      repoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-tienda',
+      title: 'Test online store',
+      description: 'Store with catalogue, cart and a payment gateway in test mode.',
+      tags: ['Web', 'CMS'],
+      tech: ['PrestaShop', 'PHP', 'MySQL'],
+      demoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-backups',
+      title: 'Automated backups',
+      description: 'Script that schedules incremental backups, rotates old ones and sends an email if anything fails.',
+      tags: ['Systems'],
+      tech: ['Python', 'Linux'],
+      repoUrl: 'https://example.com',
+    },
+    {
+      id: 'ejemplo-aula',
+      title: 'Virtual classroom',
+      description: 'Installation and setup of a course platform with enrolments, grades and backups.',
+      tags: ['Web', 'CMS'],
+      tech: ['Moodle', 'PHP'],
+    },
+  ],
+  // SAMPLE: fictional certificates to review the tab's style; replace or remove before publishing
+  certificates: [
+    { title: 'Cybersecurity fundamentals', issuer: 'Issuing body A', date: '2025', credentialUrl: 'https://example.com' },
+    { title: 'Linux server administration', issuer: 'Issuing body B', date: '2025' },
+    { title: 'Web development with JavaScript', issuer: 'Issuing body C', date: '2024', credentialUrl: 'https://example.com' },
+    { title: 'Networking and TCP/IP protocols', issuer: 'Issuing body A', date: '2024', credentialUrl: 'https://example.com' },
+    { title: 'Occupational risk prevention', issuer: 'Issuing body D', date: '2023' },
   ],
 };

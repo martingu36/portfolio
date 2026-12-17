@@ -33,7 +33,7 @@ const { features } = siteConfig;
   {id === 'trajectory' && (
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 xl:gap-16">
       <div>
-        <ExperienceCard title={data.ui.sections.experience} experience={data.experience} />
+        <ExperienceCard title={data.ui.sections.experience} experience={data.experience} currentLabel={data.ui.labels.current} />
       </div>
       <div>
         <EducationCard title={data.ui.sections.education} education={data.education} currentLabel={data.ui.labels.current} />
