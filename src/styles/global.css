@@ -44,3 +44,12 @@ html.light {
     outline-offset: 2px;
   }
 }
+
+/* Alternancia automática de iconos con versión dark/light */
+html.light .theme-icon-dark {
+  display: none;
+}
+
+html.light .theme-icon-light {
+  display: inline-block;
+}

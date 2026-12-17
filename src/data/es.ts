@@ -30,7 +30,7 @@ export const esData: PortfolioData = {
   skills: [
     {
       category: 'Lenguajes',
-      items: ['Java', 'Python', 'PHP', 'JavaScript', 'SQL'],
+      items: ['Java', 'Python', 'PHP', 'JavaScript'],
     },
     {
       category: 'Frontend',
@@ -42,7 +42,7 @@ export const esData: PortfolioData = {
     },
     {
       category: 'Bases de Datos',
-      items: ['MySQL', 'SQL Server', 'Oracle'],
+      items: ['MySQL', 'Oracle', 'SQLite'],
     },
     {
       category: 'Sistemas & Seguridad',
@@ -50,7 +50,7 @@ export const esData: PortfolioData = {
     },
     {
       category: 'Herramientas',
-      items: ['Git', 'GitHub', 'VS Code', 'IntelliJ', 'Eclipse'],
+      items: ['Git', 'GitHub', 'VS Code', 'Visual Studio', 'IntelliJ IDEA', 'Eclipse'],
     },
   ],
   experience: [
