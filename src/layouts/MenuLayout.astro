@@ -55,7 +55,7 @@ const panelTransition = { forwards: renderAnim, backwards: renderAnim };
       rel="stylesheet"
     />
 
-    {langLinks.map((l) => <link rel="alternate" hreflang={l.lang} href={l.href} />)}
+    {langLinks.map((l) => <link rel="alternate" hreflang={l.lang} href={Astro.site ? new URL(l.href, Astro.site).href : l.href} />)}
 
     <!-- Entrada de "pantalla de título": solo la primera vez que se abre el sitio en la pestaña -->
     <script is:inline>
