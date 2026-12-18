@@ -141,6 +141,22 @@ export const enData: PortfolioData = {
   ],
   projects: [
     {
+      id: 'orbit-arena',
+      title: 'Orbit Arena',
+      description: 'Real-time multiplayer browser shooter with a top-down view, where spherical robots mount the weapons they pick up in the arena. Authoritative server with 2D physics, client-side prediction and interpolation, three game modes, AI bots and continuous deployment to a self-managed VPS.',
+      tags: ['Game', 'Multiplayer'],
+      tech: ['TypeScript', 'Node.js', 'Colyseus', 'PixiJS', 'Vite', 'Tailwind CSS'],
+      demoUrl: 'https://orbit-arena.duckdns.org',
+    },
+    {
+      id: 'lysto',
+      title: 'Lysto',
+      description: 'Web app for managing shared shopping lists: categories, products checked off as bought, invitations with roles and notifications. It stores purchase receipts with their image and shows spending statistics. Laravel REST API with token authentication, email verification and Google sign-in, and a React frontend.',
+      tags: ['Web', 'Full Stack'],
+      tech: ['Laravel', 'PHP', 'MySQL', 'React', 'JavaScript', 'Vite'],
+      demoUrl: 'https://lystos.duckdns.org:8443',
+    },
+    {
       id: 'portfolio',
       title: 'Technical Portfolio',
       description: 'Video-game-menu style portfolio, keyboard navigable, multilingual (ES/CA/EN) and with transitions between sections.',

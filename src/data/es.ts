@@ -141,6 +141,22 @@ export const esData: PortfolioData = {
   ],
   projects: [
     {
+      id: 'orbit-arena',
+      title: 'Orbit Arena',
+      description: 'Shooter multijugador en tiempo real para navegador, con vista cenital y robots esféricos que montan las armas que recogen en la arena. Servidor autoritativo con física 2D, predicción e interpolación en el cliente, tres modos de juego, bots con IA y despliegue continuo en un VPS propio.',
+      tags: ['Videojuego', 'Multijugador'],
+      tech: ['TypeScript', 'Node.js', 'Colyseus', 'PixiJS', 'Vite', 'Tailwind CSS'],
+      demoUrl: 'https://orbit-arena.duckdns.org',
+    },
+    {
+      id: 'lysto',
+      title: 'Lysto',
+      description: 'Aplicación web para gestionar listas de la compra compartidas: categorías, productos que se marcan como comprados, invitaciones con roles y notificaciones. Registra los tickets de compra con su imagen y muestra estadísticas de gasto. API REST en Laravel con autenticación por token, verificación por correo y acceso con Google, y frontend en React.',
+      tags: ['Web', 'Full Stack'],
+      tech: ['Laravel', 'PHP', 'MySQL', 'React', 'JavaScript', 'Vite'],
+      demoUrl: 'https://lystos.duckdns.org:8443',
+    },
+    {
       id: 'portfolio',
       title: 'Portafolio Técnico',
       description: 'Portafolio con estilo de menú de videojuego, navegable con teclado, multilingüe (ES/CA/EN) y con transiciones entre secciones.',
