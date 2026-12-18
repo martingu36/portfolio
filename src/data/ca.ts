@@ -146,6 +146,7 @@ export const caData: PortfolioData = {
       description: "Shooter multijugador en temps real per a navegador, amb vista zenital i robots esfèrics que munten les armes que recullen a l'arena. Servidor autoritatiu amb física 2D, predicció i interpolació al client, tres modes de joc, bots amb IA i desplegament continu en un VPS propi.",
       tags: ['Videojoc', 'Multijugador'],
       tech: ['TypeScript', 'Node.js', 'Colyseus', 'PixiJS', 'Vite', 'Tailwind CSS'],
+      repoUrl: 'https://github.com/martingu36/orbit-arena',
       demoUrl: 'https://orbit-arena.duckdns.org',
     },
     {
@@ -154,6 +155,7 @@ export const caData: PortfolioData = {
       description: 'Aplicació web per gestionar llistes de la compra compartides: categories, productes que es marquen com a comprats, invitacions amb rols i notificacions. Registra els tiquets de compra amb la seva imatge i mostra estadístiques de despesa. API REST en Laravel amb autenticació per token, verificació per correu i accés amb Google, i frontend en React.',
       tags: ['Web', 'Full Stack'],
       tech: ['Laravel', 'PHP', 'MySQL', 'React', 'JavaScript', 'Vite'],
+      repoUrl: 'https://github.com/space206/lysto',
       demoUrl: 'https://lystos.duckdns.org:8443',
     },
     {
@@ -162,6 +164,7 @@ export const caData: PortfolioData = {
       description: 'Portfoli amb estil de menú de videojoc, navegable amb teclat, multilingüe (ES/CA/EN) i amb transicions entre seccions.',
       tags: ['Web', 'Frontend'],
       tech: ['Astro', 'TypeScript', 'Tailwind CSS'],
+      repoUrl: 'https://github.com/martingu36/portfolio',
     },
     // EXEMPLE: projectes ficticis per revisar l'estil de la pestanya; substituir o esborrar abans de publicar
     {
