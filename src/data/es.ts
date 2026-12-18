@@ -4,7 +4,7 @@ import { commonProfile, languageLevels } from './common';
 export const esData: PortfolioData = {
   meta: {
     lang: 'es',
-    titleSuffix: 'Portfolio',
+    titleSuffix: 'Portafolio',
   },
   profile: {
     ...commonProfile,
